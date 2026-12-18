@@ -5,6 +5,7 @@ import { help } from "@/models/help.model";
 import { shop } from "@/models/shop.model";
 import { store } from "@/models/store.model";
 import { PieceCardView } from "@/views/collection/PieceCardView";
+import { shelf, shelfSizes } from "@/views/collection/shelf";
 import { Turntable } from "@/views/product/Turntable";
 import { CashIcon, ChatIcon, ShopIcon, VanIcon } from "@/views/ui/icons";
 import { PriceTag } from "@/views/ui/PriceTag";
@@ -70,8 +71,8 @@ export function ProductView({ piece }: { piece: PieceView }) {
       {turns && <Turntable />}
       <section aria-labelledby="more" className="gutter pb-16 pt-16 lap:pb-24 lap:pt-20">
         <h2 id="more" className="text-chapter">You may also like</h2>
-        <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lap:grid-cols-4 lap:gap-x-8">
-          {related.map((r) => <li key={r.slug}><PieceCardView piece={r} sizes="(min-width: 900px) 22vw, 46vw" /></li>)}
+        <ul className={`mt-8 ${shelf}`}>
+          {related.map((r) => <li key={r.slug} className="last:hidden sm:last:block lap:last:hidden xl:last:block"><PieceCardView piece={r} sizes={shelfSizes} /></li>)}
         </ul>
       </section>
       <RecentlyViewed now={slug} />

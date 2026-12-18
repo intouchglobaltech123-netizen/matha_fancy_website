@@ -88,7 +88,7 @@ export function CollectionBrowser({ pieces, families }: Props) {
       <ul className={`mt-5 ${shelf}`}>
         {visible.map((piece, i) => (
           <ViewTransition key={piece.slug} default="none" update="piece" enter="piece" exit="piece">
-            <li><PieceCardView piece={piece} eager={i < 6} sizes={shelfSizes} /></li>
+            <li><PieceCardView piece={piece} eager={i < 10} sizes={shelfSizes} /></li>
           </ViewTransition>
         ))}
       </ul>

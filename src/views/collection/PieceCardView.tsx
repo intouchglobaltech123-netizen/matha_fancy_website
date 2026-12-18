@@ -45,14 +45,14 @@ export function PieceCardView({ piece, sizes, eager }: { piece: PieceCard; sizes
           <Badge piece={piece} />
           <span data-shine aria-hidden className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-500" />
         </div>
-        <h3 className="mt-4 text-xl lap:text-[1.65rem]">{piece.name}</h3>
+        <h3 className="mt-3 text-lg leading-tight lap:text-xl">{piece.name}</h3>
       </Link>
-      <div className="mt-2 flex flex-1 flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <p><span className="text-lg font-semibold"><PriceTag piece={piece} /></span> <span className="block text-[0.9375rem] text-ink/75">{piece.finish}</span></p>
-        <QuickAdd piece={piece} photo={() => root.current?.querySelector("img")} label className="w-full bg-ink text-porcelain hover:bg-kaavi sm:w-auto" />
+      <div className="mt-1 flex flex-1 flex-col justify-between gap-y-3">
+        <p className="flex flex-wrap items-baseline justify-between gap-x-3"><span className="text-[1.0625rem] font-semibold"><PriceTag piece={piece} /></span> <span className="text-sm text-ink/75">{piece.finish}</span></p>
+        <QuickAdd piece={piece} photo={() => root.current?.querySelector("img")} label className="w-full bg-ink text-porcelain hover:bg-kaavi" />
       </div>
-      <SaveButton slug={piece.slug} name={piece.name} className="absolute right-1 top-1 text-ink lap:right-2 lap:top-2" />
-      <button type="button" onClick={() => openQuickView(piece.slug)} aria-label={`Quick view of ${piece.name}`} className="absolute right-1 top-12 grid size-11 place-items-center text-ink transition-opacity duration-300 lap:right-2 lap:top-13 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"><EyeIcon /></button>
+      <SaveButton slug={piece.slug} name={piece.name} className="absolute right-1 top-1 text-ink" />
+      <button type="button" onClick={() => openQuickView(piece.slug)} aria-label={`Quick view of ${piece.name}`} className="absolute right-1 top-11 grid size-11 place-items-center text-ink transition-opacity duration-300 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"><EyeIcon /></button>
     </article>
   );
 }
