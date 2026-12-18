@@ -72,7 +72,7 @@ export function ProductView({ piece }: { piece: PieceView }) {
       <section aria-labelledby="more" className="gutter pb-16 pt-16 lap:pb-24 lap:pt-20">
         <h2 id="more" className="text-chapter">You may also like</h2>
         <ul className={`mt-8 ${shelf}`}>
-          {related.map((r) => <li key={r.slug} className="last:hidden sm:last:block lap:last:hidden xl:last:block"><PieceCardView piece={r} sizes={shelfSizes} /></li>)}
+          {related.map((r) => <li key={r.slug} className="last:hidden sm:last:block lap:last:hidden min-[66rem]:last:block"><PieceCardView piece={r} sizes={shelfSizes} /></li>)}
         </ul>
       </section>
       <RecentlyViewed now={slug} />
