@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "sizes": "node scripts/sizes.mjs",
+    "predev": "npm run sizes",
+    "prebuild": "npm run sizes",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

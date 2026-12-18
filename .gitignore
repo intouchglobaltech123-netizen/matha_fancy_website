@@ -42,3 +42,4 @@ next-env.d.ts
 
 # raw generated media (large); processed output lives in public/
 /media-src
+/public/img

@@ -1,0 +1,4 @@
+/** Points a picture at the copy that scripts/sizes.mjs made for this width. Anything else is served as it is. */
+export default function imageLoader({ src, width }: { src: string; width: number }) {
+  return /^\/(photos|pieces|brand)\/[^/]+\.webp$/.test(src) ? `/img/${width}${src}` : `${src}?w=${width}`;
+}
