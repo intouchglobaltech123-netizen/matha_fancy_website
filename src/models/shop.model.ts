@@ -9,7 +9,8 @@ export const shop = {
     line1: "1023, Brough Road",
     line2: "P S Park, Erode",
     region: "Tamil Nadu",
-    mapsQuery: "Matha Fancy, 1023 Brough Road, P S Park, Erode",
+    /** Google Maps lists the shop under this name, with the same address and phone. */
+    mapsQuery: "Madha Gold Covering, 1023 Brough Road, Erode 638001",
   },
   social: {
     youtube: "https://youtube.com/@madhafancyerode",
