@@ -1,9 +1,10 @@
 import { getRooms, getShelves } from "@/controllers/catalogue.controller";
-import { Doors } from "@/views/home/Doors";
+import { BridalSet } from "@/views/home/BridalSet";
 import { Families } from "@/views/home/Families";
 import { Favourites } from "@/views/home/Favourites";
 import { Hero } from "@/views/home/Hero";
 import { Promises } from "@/views/home/Promises";
+import { Reels } from "@/views/home/Reels";
 import { Page } from "@/views/layout/Page";
 import { RecentlyViewed } from "@/views/product/RecentlyViewed";
 
@@ -15,7 +16,8 @@ export default function HomePage() {
       <Families rooms={getRooms()} />
       <Favourites shelves={getShelves()} />
       <RecentlyViewed />
-      <Doors />
+      <BridalSet />
+      <Reels />
       <Promises />
     </Page>
   );
