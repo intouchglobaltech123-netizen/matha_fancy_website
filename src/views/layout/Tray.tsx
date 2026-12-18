@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { totalsOf } from "@/controllers/bag.controller";
-import { cutoutOf } from "@/controllers/catalogue.controller";
+import { smallCutoutOf } from "@/controllers/catalogue.controller";
 import { bagOrder } from "@/controllers/enquiry.controller";
 import { formatPrice } from "@/lib/format";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
@@ -41,7 +41,7 @@ export function Tray() {
               {lines.map(({ key, piece, size, qty, total }) => (
                 <li key={key} className={cell}>
                   <Link href={`/jewellery/${piece.slug}`} onClick={close} className="group block">
-                    <Image src={cutoutOf(piece.slug)} alt="" width={1200} height={1500} sizes="120px" className="mx-auto h-28 w-auto animate-[rise_0.6s_var(--ease-silk)] drop-shadow-[0_9px_6px_rgb(0_0_0/0.55)] transition-transform duration-500 ease-silk group-hover:scale-105" />
+                    <Image src={smallCutoutOf(piece.slug)} alt="" width={320} height={400} unoptimized className="mx-auto h-28 w-auto animate-[rise_0.6s_var(--ease-silk)] drop-shadow-[0_9px_6px_rgb(0_0_0/0.55)] transition-transform duration-500 ease-silk group-hover:scale-105" />
                     <span className="mt-1 block font-display text-lg leading-tight">{piece.name}</span>
                   </Link>
                   <p className="mt-0.5 tabular-nums text-gild">{formatPrice(total)}{size && <span className="ml-2 text-[0.9375rem] text-mist">Size {size}</span>}</p>

@@ -7,6 +7,8 @@ export type PieceCard = Pick<Product, "slug" | "name" | "tamil" | "category" | "
 export const imageOf = (slug: string) => `/photos/${slug}.webp`;
 /** The same piece with its background removed, to stand on a stage or lie on a tray. */
 export const cutoutOf = (slug: string) => `/pieces/${slug}.webp`;
+/** A 320 px copy, served as it is, so menus and the tray fill at once. */
+export const smallCutoutOf = (slug: string) => `/pieces/small/${slug}.webp`;
 
 const toCard = ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut }: Product): PieceCard => ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut, image: imageOf(slug) });
 

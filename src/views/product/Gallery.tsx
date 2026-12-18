@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { cutoutOf, type PieceView } from "@/controllers/catalogue.controller";
+import { cutoutOf, smallCutoutOf, type PieceView } from "@/controllers/catalogue.controller";
 import { PiecePhoto } from "@/views/ui/PiecePhoto";
 import { Badge } from "@/views/ui/PriceTag";
 import { Loupe } from "./Loupe";
@@ -14,9 +14,9 @@ export function Gallery({ piece }: { piece: PieceView }) {
   const [at, setAt] = useState(0);
   const cutout = cutoutOf(piece.slug);
   const views = [
-    { name: "Photo", thumb: <Image src={piece.image} alt="" fill sizes="80px" className="object-cover" /> },
-    { name: "Close up", thumb: <Image src={piece.image} alt="" fill sizes="200px" className="scale-[2.2] object-cover" /> },
-    { name: "On velvet", thumb: <span className={`absolute inset-0 ${velvet}`}><Image src={cutout} alt="" fill sizes="80px" className="object-contain" /></span> },
+    { name: "Photo", thumb: <Image src={piece.image} alt="" fill loading="eager" sizes="80px" className="object-cover" /> },
+    { name: "Close up", thumb: <Image src={piece.image} alt="" fill loading="eager" sizes="200px" className="scale-[2.2] object-cover" /> },
+    { name: "On velvet", thumb: <span className={`absolute inset-0 ${velvet}`}><Image src={smallCutoutOf(piece.slug)} alt="" fill unoptimized loading="eager" className="object-contain" /></span> },
   ];
   return (
     <div className="flex flex-col-reverse gap-3 lap:flex-row">

@@ -23,7 +23,7 @@ While `npm run dev` is running, every file you save shows up in the browser at o
 | A product, its price, sizes or text | `src/models/product.model.ts` |
 | Delivery charge, free-delivery amount, ways to pay | `src/models/store.model.ts` |
 | Address, hours, WhatsApp number, social links | `src/models/shop.model.ts` |
-| A product photo | the file in `public/photos`, named after the product's slug, and the same piece with its background removed in `public/pieces` |
+| A product photo | the file in `public/photos`, named after the product's slug, and the same piece with its background removed in `public/pieces` (and a 320 x 400 copy in `public/pieces/small`) |
 | An offer, or a sold-out piece | `was: 1200` (the old price) or `soldOut: true` on the product |
 | The New arrivals and For the wedding shelves | the two lists at the end of `src/models/product.model.ts` |
 | The gold news line at the top, the price bands | `src/models/store.model.ts` |

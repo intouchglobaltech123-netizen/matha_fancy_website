@@ -2,7 +2,7 @@
 
 import { useDeferredValue, useState, useSyncExternalStore, ViewTransition } from "react";
 import Image from "next/image";
-import { cutoutOf, searchPieces, type PieceCard } from "@/controllers/catalogue.controller";
+import { smallCutoutOf, searchPieces, type PieceCard } from "@/controllers/catalogue.controller";
 import { archClip } from "@/lib/arch";
 import type { Category } from "@/models/category.model";
 import { priceBands } from "@/models/store.model";
@@ -77,7 +77,7 @@ export function CollectionBrowser({ pieces, families }: Props) {
                 <button key={id || "all"} type="button" aria-pressed={on} onClick={() => choose(id)} className="group w-[5.25rem] shrink-0 text-center sm:w-auto sm:flex-1">
                   <span className={`relative mx-auto block aspect-[4/5] w-full max-w-[8rem] transition-colors duration-300 ${on ? "bg-gild" : "bg-gold/65 group-hover:bg-gild"}`} style={{ clipPath: archClip }}>
                     <span className={`absolute inset-[2px] transition-colors duration-300 ${on ? "bg-[#e9c67c]" : "bg-[#5a1229]"}`} style={{ clipPath: archClip }}>
-                      <Image src={cutoutOf(slug)} alt="" width={1200} height={1500} sizes="128px" className="absolute left-[9%] top-[14%] w-[82%] transition-transform duration-700 ease-silk group-hover:scale-108" />
+                      <Image src={smallCutoutOf(slug)} alt="" width={320} height={400} unoptimized loading="eager" className="absolute left-[9%] top-[14%] w-[82%] transition-transform duration-700 ease-silk group-hover:scale-108" />
                     </span>
                   </span>
                   <span className={`mt-2.5 inline-block border-b-2 pb-0.5 font-display text-lg leading-tight transition-colors lap:text-xl ${on ? "border-gild text-gild" : "border-transparent"}`}>{name}</span>
@@ -109,7 +109,7 @@ export function CollectionBrowser({ pieces, families }: Props) {
       <ul className={`mt-8 ${shelf}`}>
         {visible.map((piece, i) => (
           <ViewTransition key={piece.slug} default="none" update="piece" enter="piece" exit="piece">
-            <li><PieceCardView piece={piece} eager={i < 3} sizes={shelfSizes} /></li>
+            <li><PieceCardView piece={piece} eager={i < 6} sizes={shelfSizes} /></li>
           </ViewTransition>
         ))}
       </ul>
