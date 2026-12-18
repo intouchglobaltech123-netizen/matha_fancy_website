@@ -36,10 +36,10 @@ export function Menu<T extends string>({ label, value, options, onChange, end = 
   };
 
   return (
-    <div ref={root} className="relative sm:w-52">
-      <span id={`${id}-label`} className="field-label">{label}</span>
-      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-activedescendant={open ? `${id}-${active}` : undefined} aria-label={`${label}: ${current.name}`} onClick={() => (open ? setOpen(false) : show())} onKeyDown={key} className={`facet mt-1.5 flex min-h-13 w-full items-center justify-between gap-3 px-4 text-left font-medium transition-colors duration-300 [--cut:0.6rem] sm:px-5 ${open ? "bg-wine text-porcelain" : "bg-ink/10 hover:bg-ink/16"}`}>
-        <span className="truncate">{current.name}</span>
+    <div ref={root} className="relative">
+      <span id={`${id}-label`} className="sr-only">{label}</span>
+      <button type="button" role="combobox" aria-haspopup="listbox" aria-expanded={open} aria-controls={`${id}-list`} aria-activedescendant={open ? `${id}-${active}` : undefined} aria-label={`${label}: ${current.name}`} onClick={() => (open ? setOpen(false) : show())} onKeyDown={key} className={`facet flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left font-medium transition-colors duration-300 [--cut:0.6rem] sm:px-5 ${open ? "bg-wine text-porcelain" : "bg-ink/10 hover:bg-ink/16"}`}>
+        <span className="truncate"><span aria-hidden className="mr-2 hidden font-normal opacity-65 xl:inline">{label}</span>{current.name}</span>
         <svg viewBox="0 0 16 16" aria-hidden className={`size-3.5 shrink-0 transition-transform duration-400 ease-silk ${open ? "rotate-180 text-gild" : ""}`}><path d="m2 5 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.6" /></svg>
       </button>
       {open && (

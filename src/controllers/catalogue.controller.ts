@@ -39,7 +39,7 @@ export function getPiece(slug: string) {
   const family = categories.find((c) => c.id === product.category)!;
   // same family first, then whatever follows in the catalogue
   const others = products.filter((p) => p.slug !== slug);
-  const related = [...others.filter((p) => p.category === product.category), ...others.filter((p) => p.category !== product.category)].slice(0, 3).map(toCard);
+  const related = [...others.filter((p) => p.category === product.category), ...others.filter((p) => p.category !== product.category)].slice(0, 4).map(toCard);
   return { ...product, image: imageOf(slug), family: { id: family.id, name: family.name }, related };
 }
 export type PieceView = NonNullable<ReturnType<typeof getPiece>>;

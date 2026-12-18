@@ -120,11 +120,6 @@ dialog.sheet::backdrop { background: rgb(14 3 5 / 0); transition: background 0.6
 dialog.sheet[open]::backdrop { background: rgb(14 3 5 / 0.6); }
 @starting-style { dialog.sheet[open]::backdrop { background: rgb(14 3 5 / 0); } }
 
-dialog.sheet-top { --bar: 4.75rem; margin: var(--bar) 0 0; width: 100vw; max-width: none; max-height: calc(100dvh - var(--bar)); overflow-y: auto; clip-path: inset(0 0 100% 0); transition: clip-path 0.55s var(--ease-silk), overlay 0.55s allow-discrete, display 0.55s allow-discrete; }
-dialog.sheet-top[open] { clip-path: inset(0); }
-@starting-style { dialog.sheet-top[open] { clip-path: inset(0 0 100% 0); } }
-dialog.sheet-top::backdrop { background: linear-gradient(transparent var(--bar), rgb(14 3 5 / 0.7) var(--bar)); }
-
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 /* Route changes. The photo you clicked travels; the page rises behind it. */

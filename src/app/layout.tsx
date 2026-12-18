@@ -9,7 +9,6 @@ import { Header } from "@/views/layout/Header";
 import { Loader } from "@/views/layout/Loader";
 import { MenuDrawer } from "@/views/layout/MenuDrawer";
 import { QuickView } from "@/views/product/QuickView";
-import { Search } from "@/views/layout/Search";
 import { SmoothScroll } from "@/views/layout/SmoothScroll";
 import { Tray } from "@/views/layout/Tray";
 import { WhatsAppButton } from "@/views/layout/WhatsAppButton";
@@ -39,7 +38,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" tabIndex={-1} className="overflow-x-clip outline-none">{children}</main>
         <Footer />
         <Tray />
-        <Search />
         <MenuDrawer />
         <QuickView />
         <WhatsAppButton />

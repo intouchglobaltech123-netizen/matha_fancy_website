@@ -1,14 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type MouseEvent } from "react";
 import { pieceOrder, stockEnquiry } from "@/controllers/enquiry.controller";
-import { formatPrice } from "@/lib/format";
 import { addToBag, useBagLines } from "@/lib/shop-state";
-import { store } from "@/models/store.model";
 import { openTray } from "@/views/layout/Tray";
-import { Magnetic } from "@/views/motion/Magnetic";
 import { SaveButton } from "@/views/shop/SaveButton";
 import { Stepper } from "@/views/shop/Stepper";
 import { useAdd } from "@/views/shop/useAdd";
@@ -58,10 +54,13 @@ export function ProductActions({ slug, name, price, sizes, soldOut, brief = fals
           <p id={`${id}-note`} role={asked && missing ? "alert" : undefined} className={`mt-3 text-[0.9375rem] ${asked && missing ? "font-semibold text-[#a3183a]" : "text-ink/75"}`}>{asked && missing ? "Choose a size first" : "Across the inside: 2.4 is 57 mm, 2.6 is 60 mm, 2.8 is 64 mm."}</p>
         </fieldset>
       )}
-      <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-4">
-        <Stepper qty={qty} name={name} onChange={setQty} />
-        <Magnetic><button type="button" onClick={put} className="btn btn-wine facet min-w-40">{added ? "Added to tray" : "Add to tray"}</button></Magnetic>
-        <button type="button" onClick={buy} className="btn btn-gold facet min-w-40">Buy now</button>
+      <div className={brief ? "mt-7 flex flex-wrap items-center gap-4" : "mt-6"}>
+        <div className={brief ? "" : "flex items-center gap-4"}>{!brief && <span className="field-label">Quantity</span>}<Stepper qty={qty} name={name} onChange={setQty} /></div>
+        {/* On a phone the two buttons stay under the thumb, at the foot of the screen. */}
+        <div className={brief ? "flex flex-wrap gap-4" : "z-30 flex gap-3 max-lap:fixed max-lap:inset-x-0 max-lap:bottom-0 max-lap:border-t max-lap:border-gold max-lap:bg-porcelain max-lap:px-4 max-lap:py-3 lap:mt-6 lap:max-w-[36rem]"}>
+        <button type="button" onClick={put} className={`btn btn-wine facet ${brief ? "min-w-40" : "flex-1 !px-4 lap:min-h-15 lap:text-lg"}`}>{added ? "Added to tray" : "Add to tray"}</button>
+        <button type="button" onClick={buy} className={`btn btn-gold facet ${brief ? "min-w-40" : "flex-1 !px-4 lap:min-h-15 lap:text-lg"}`}>Buy now</button>
+        </div>
       </div>
       <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
         <a href={pieceOrder({ name, price }, qty, size || undefined)} target="_blank" rel="noopener noreferrer" onClick={order} className="thread">Order on WhatsApp</a>
@@ -69,7 +68,6 @@ export function ProductActions({ slug, name, price, sizes, soldOut, brief = fals
         {!brief && <ShareButton name={name} />}
         {onTray && <button type="button" onClick={openTray} className="thread">Open my tray</button>}
       </div>
-      {!brief && <p className="mt-6 max-w-[46ch] text-[0.9375rem] text-ink/80">Delivery {formatPrice(store.delivery.fee)}, free from {formatPrice(store.delivery.freeAbove)}. Or collect it from the <Link href="/visit" className="thread">shop in Erode</Link>.</p>}
     </div>
   );
 }
