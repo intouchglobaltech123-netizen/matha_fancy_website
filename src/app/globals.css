@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
-/* The hero frames itself by shape, not only by width. */
-@custom-variant desk (@media (min-width: 56.25rem) and (orientation: landscape));
-@custom-variant easel (@media (orientation: portrait) and (min-aspect-ratio: 3/5));
-@custom-variant aside (@media (max-width: 56.24rem) and (orientation: landscape));
+/* The hero frames itself by shape: side by side when the screen is wide, stacked when it is tall. */
+@custom-variant wide (@media (min-width: 40rem) and (orientation: landscape));
 
 @theme {
   --color-night: #0e0305;
   --color-wine: #2a0612;
+  /* the lighter wine of the hero, for accents and the kolam floor */
+  --color-kaavi: #4f0f24;
   --color-rose: #d9667f;
   --color-gold: #c9973f;
   --color-gild: #f0d08a;
-  --color-porcelain: #f7ebe5;
-  --color-blush: #ecd7cd;
+  --color-porcelain: #f3e3bf;
+  --color-blush: #e8d3a3;
   --color-ink: #2b0b14;
-  --color-mist: #d9bfb8;
+  --color-mist: #d8c3a5;
 
   --font-display: var(--font-rosarivo), Georgia, serif;
-  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-sans: var(--font-hanken-ext), var(--font-hanken), system-ui, sans-serif;
   --font-tamil: var(--font-tamil-serif), serif;
 
-  --text-hero: clamp(2.5rem, 5vw, 6rem);
+  --text-hero: clamp(3.25rem, min(17vw, 10svh), 6rem);
+  --text-hero-wide: 6.05vw;
   --text-title: clamp(2.25rem, 4.6vw, 4.75rem);
   --text-chapter: clamp(1.9rem, 2.9vw, 3.1rem);
   --text-lede: clamp(1.0625rem, 1.2vw, 1.25rem);
@@ -44,6 +45,9 @@
 
 @utility gutter { padding-inline: clamp(1.25rem, 4.5vw, 5rem); }
 
+/* A light section that slides over a WebGL canvas. A hair short of opaque: if the browser can skip the covered part, some crop the wrong edge of the canvas. */
+@utility sliding-sheet { background-color: rgb(243 227 191 / 0.997); }
+
 /* Gem-cut corners: the one shape every control shares. */
 @utility facet {
   --cut: 0.7rem;
@@ -65,6 +69,18 @@
   .thread { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 0.15em; }
   @media (hover: hover) { .thread:hover { animation: thread 0.9s var(--ease-swing); } }
 
+  .field { width: 100%; min-height: 3.25rem; padding: 0.7rem 1rem; background: color-mix(in srgb, currentColor 6%, transparent); border: 1px solid color-mix(in srgb, currentColor 30%, transparent); transition: border-color 0.3s, background 0.3s; }
+  .field:hover { border-color: color-mix(in srgb, currentColor 55%, transparent); }
+  .field:focus-visible { outline-offset: 0; }
+  .field[aria-invalid="true"] { border-color: #a3183a; }
+
+  /* A choice that is a real radio button, drawn as a tile. */
+  .choice { position: relative; display: block; min-height: 3rem; padding: 0.8rem 1.1rem; border: 1px solid color-mix(in srgb, currentColor 28%, transparent); cursor: pointer; transition: background 0.3s, border-color 0.3s; }
+  .choice:hover { border-color: currentColor; }
+  .choice:has(:checked) { border-color: currentColor; background: color-mix(in srgb, currentColor 9%, transparent); box-shadow: inset 0 0 0 1px currentColor; }
+  .choice:has(:focus-visible) { outline: 2px solid var(--color-rose); outline-offset: 3px; }
+  .choice input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
   .field-label { font-size: 0.9375rem; color: color-mix(in srgb, currentColor 72%, transparent); }
 }
 
@@ -75,25 +91,41 @@
   100% { background-size: 100% 1px; background-position: 0% 100%; }
 }
 
-/* Lines produced by SplitText: room for descenders inside the mask. */
-.line-mask { padding-block: 0.12em 0.16em; margin-block: -0.12em -0.16em; }
+/* The name bar never leaves. Clear over the very top of the home page, deep wine with a gold hem everywhere else. */
+.site-header { color: var(--color-porcelain); border-bottom: 1px solid rgb(201 151 63 / 0.45); background: rgb(42 6 18 / 0.97); transition: background 0.4s, border-color 0.4s; }
+.site-header[data-clear="true"] { background: transparent; border-color: transparent; }
 
-/* Header colour follows the section under it. */
-.site-header { color: var(--color-porcelain); transition: color 0.5s, transform 0.7s var(--ease-silk); }
-.site-header[data-tone="light"] { color: var(--color-ink); }
-.site-header[data-hidden="true"]:not(:focus-within) { transform: translateY(-110%); }
+/* The gold line of shop news folds away as soon as the page moves. */
+.notice { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s var(--ease-silk); background: linear-gradient(90deg, #c08f3c, #f0d08a 50%, #c08f3c); color: var(--color-wine); }
+.notice > * { overflow: hidden; }
+.site-header[data-top="true"] .notice { grid-template-rows: 1fr; }
 
-/* Loader: shown once per visit, on the home page only. */
+/* Loader: shown when the site opens on the home page. */
 .loader { display: none; }
 html[data-intro="play"] .loader { display: grid; }
 html[data-intro="play"] { overflow: hidden; }
 
-dialog.tray { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(30rem, 100vw); max-width: none; transform: translateX(100%); transition: transform 0.65s var(--ease-silk), overlay 0.65s allow-discrete, display 0.65s allow-discrete; }
-dialog.tray[open] { transform: none; }
-@starting-style { dialog.tray[open] { transform: translateX(100%); } }
-dialog.tray::backdrop { background: rgb(14 3 5 / 0); transition: background 0.65s, overlay 0.65s allow-discrete, display 0.65s allow-discrete; }
-dialog.tray[open]::backdrop { background: rgb(14 3 5 / 0.6); }
-@starting-style { dialog.tray[open]::backdrop { background: rgb(14 3 5 / 0); } }
+dialog.sheet { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(30rem, 100vw); max-width: none; transform: translateX(100%); transition: transform 0.65s var(--ease-silk), overlay 0.65s allow-discrete, display 0.65s allow-discrete; }
+dialog.sheet[open] { transform: none; }
+@starting-style { dialog.sheet[open] { transform: translateX(100%); } }
+dialog.sheet-left { margin: 0 auto 0 0; width: min(23rem, 88vw); transform: translateX(-100%); }
+@starting-style { dialog.sheet-left[open] { transform: translateX(-100%); } }
+
+dialog.sheet-mid { margin: auto; width: min(62rem, calc(100vw - 2rem)); max-width: none; max-height: calc(100dvh - 2rem); overflow-y: auto; opacity: 0; transform: translateY(2rem); transition: transform 0.5s var(--ease-silk), opacity 0.35s, overlay 0.5s allow-discrete, display 0.5s allow-discrete; }
+dialog.sheet-mid[open] { opacity: 1; transform: none; }
+@starting-style { dialog.sheet-mid[open] { opacity: 0; transform: translateY(2rem); } }
+dialog.sheet-mid::backdrop { background: rgb(14 3 5 / 0.72); }
+
+dialog.sheet::backdrop { background: rgb(14 3 5 / 0); transition: background 0.65s, overlay 0.65s allow-discrete, display 0.65s allow-discrete; }
+dialog.sheet[open]::backdrop { background: rgb(14 3 5 / 0.6); }
+@starting-style { dialog.sheet[open]::backdrop { background: rgb(14 3 5 / 0); } }
+
+dialog.sheet-top { --bar: 4.75rem; margin: var(--bar) 0 0; width: 100vw; max-width: none; max-height: calc(100dvh - var(--bar)); overflow-y: auto; clip-path: inset(0 0 100% 0); transition: clip-path 0.55s var(--ease-silk), overlay 0.55s allow-discrete, display 0.55s allow-discrete; }
+dialog.sheet-top[open] { clip-path: inset(0); }
+@starting-style { dialog.sheet-top[open] { clip-path: inset(0 0 100% 0); } }
+dialog.sheet-top::backdrop { background: linear-gradient(transparent var(--bar), rgb(14 3 5 / 0.7) var(--bar)); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 /* Route changes. The photo you clicked travels; the page rises behind it. */
 ::view-transition { pointer-events: none; background: var(--color-night); }

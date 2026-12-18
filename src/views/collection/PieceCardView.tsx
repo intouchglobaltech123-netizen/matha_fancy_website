@@ -4,15 +4,16 @@ import Link from "next/link";
 import { useRef } from "react";
 import type { PieceCard } from "@/controllers/catalogue.controller";
 import { gsap, media, useGSAP } from "@/lib/gsap";
-import { useTray } from "@/views/layout/Tray";
+import { QuickAdd } from "@/views/shop/QuickAdd";
+import { SaveButton } from "@/views/shop/SaveButton";
 import { PiecePhoto } from "@/views/ui/PiecePhoto";
-import { Price } from "@/views/ui/Price";
+import { openQuickView } from "@/views/product/QuickView";
+import { EyeIcon } from "@/views/ui/icons";
+import { Badge, PriceTag } from "@/views/ui/PriceTag";
 
-/** A card that tips toward the cursor and catches light, as if held up to a window. */
+/** A card that tips toward the cursor and catches light, with its own way onto the tray. */
 export function PieceCardView({ piece, sizes, eager }: { piece: PieceCard; sizes: string; eager?: boolean }) {
   const root = useRef<HTMLElement>(null);
-  const { has, toggle } = useTray();
-  const kept = has(piece.slug);
 
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -37,26 +38,21 @@ export function PieceCardView({ piece, sizes, eager }: { piece: PieceCard; sizes
   }, { scope: root });
 
   return (
-    <article ref={root} className="group relative">
+    <article ref={root} className="group relative flex h-full flex-col">
       <Link href={`/jewellery/${piece.slug}`} data-cursor="View" className="block">
         <div data-tilt className="relative aspect-[4/5] overflow-hidden bg-blush">
           <PiecePhoto piece={piece} sizes={sizes} eager={eager} className="transition-transform duration-[1.2s] ease-silk group-hover:scale-105" />
+          <Badge piece={piece} />
           <span data-shine aria-hidden className="pointer-events-none absolute inset-0 opacity-0 mix-blend-soft-light transition-opacity duration-500" />
         </div>
-        <div className="mt-5 flex items-baseline justify-between gap-4 pr-14">
-          <h2 className="text-2xl lap:text-[1.75rem]">{piece.name}</h2>
-        </div>
-        <p className="mt-1 text-ink/80">{piece.finish}, <Price value={piece.price} /></p>
+        <h3 className="mt-4 text-xl lap:text-[1.65rem]">{piece.name}</h3>
       </Link>
-      <button
-        type="button"
-        aria-pressed={kept}
-        aria-label={kept ? `Take ${piece.name} off your tray` : `Place ${piece.name} on your tray`}
-        onClick={() => toggle(piece, root.current?.querySelector("img"))}
-        className={`facet absolute bottom-1 right-0 grid size-11 place-items-center transition-colors duration-300 [--cut:0.6rem] ${kept ? "bg-rose text-night" : "bg-ink/10 hover:bg-ink hover:text-porcelain"}`}
-      >
-        <svg viewBox="0 0 16 16" aria-hidden className={`size-4 transition-transform duration-500 ease-silk ${kept ? "rotate-45" : ""}`}><path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="1.5" /></svg>
-      </button>
+      <div className="mt-2 flex flex-1 flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        <p><span className="text-lg font-semibold"><PriceTag piece={piece} /></span> <span className="block text-[0.9375rem] text-ink/75">{piece.finish}</span></p>
+        <QuickAdd piece={piece} photo={() => root.current?.querySelector("img")} label className="w-full bg-ink text-porcelain hover:bg-kaavi sm:w-auto" />
+      </div>
+      <SaveButton slug={piece.slug} name={piece.name} className="absolute right-1 top-1 text-ink lap:right-2 lap:top-2" />
+      <button type="button" onClick={() => openQuickView(piece.slug)} aria-label={`Quick view of ${piece.name}`} className="absolute right-1 top-12 grid size-11 place-items-center text-ink transition-opacity duration-300 lap:right-2 lap:top-13 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:focus-visible:opacity-100 [@media(hover:hover)]:group-hover:opacity-100"><EyeIcon /></button>
     </article>
   );
 }

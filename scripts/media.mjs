@@ -1,5 +1,5 @@
 // Turns the raw media in /media-src into the web assets in /public.
-// Usage: node scripts/media.mjs [film] [spin] [hero] [products] [brand]   (no args = everything)
+// Usage: node scripts/media.mjs [spin] [hero] [products] [brand]   (no args = everything)
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, readdirSync, statSync, existsSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -21,36 +21,6 @@ async function pool(items, worker, size = 8) {
   await Promise.all(Array.from({ length: size }, async () => {
     for (let next = queue.shift(); next; next = queue.shift()) await worker(next[1], next[0]);
   }));
-}
-
-/** Story beats per clip: [first source frame, last source frame, stills to spend]. */
-const BEATS = [
-  [[0, 76, 31], [76, 191, 9]], // the drop hangs, bursts, settles as a mandala
-  [[0, 112, 32], [112, 191, 8]], // thread becomes the haram
-  [[0, 100, 30], [100, 191, 10]], // the haram finds its bride
-];
-const pickBeats = (beats) => beats.flatMap(([from, to, n], i) => Array.from({ length: n }, (_, k) => Math.round(from + ((to - from) * (k + (i ? 1 : 0))) / (i ? n : n - 1))));
-
-async function film() {
-  const clips = [1, 2, 3].map((n) => path.join(SRC, `film-${n}.mp4`));
-  fresh(TMP);
-  const list = [];
-  clips.forEach((clip, c) => {
-    const dir = path.join(TMP, `c${c}`);
-    mkdirSync(dir);
-    ff(["-i", clip, path.join(dir, "%04d.png")]);
-    // the clips share their join frame, so skip the repeated first one
-    pickBeats(BEATS[c]).forEach((f, i) => { if (c === 0 || i > 0) list.push(path.join(dir, String(f + 1).padStart(4, "0") + ".png")); });
-  });
-  const wide = path.join(OUT, "film/wide"), tall = path.join(OUT, "film/tall");
-  fresh(wide); fresh(tall);
-  await pool(list, (file, i) => sharp(file).resize(1600).avif({ quality: 42, effort: 4 }).toFile(path.join(wide, pad(i) + ".avif")));
-  // phones: centre square crop, every other frame
-  const half = list.filter((_, i) => i % 2 === 0);
-  await pool(half, (file, i) => sharp(file).extract({ left: 420, top: 0, width: 1080, height: 1080 }).resize(760).avif({ quality: 42, effort: 4 }).toFile(path.join(tall, pad(i) + ".avif")));
-  writeFileSync("src/models/film.frames.json", JSON.stringify({ wide: { count: list.length, width: 1600, height: 900 }, tall: { count: half.length, width: 760, height: 760 } }) + "\n");
-  rmSync(TMP, { recursive: true, force: true });
-  console.log("film wide", list.length, sizeOf(wide), "| tall", half.length, sizeOf(tall));
 }
 
 /**
@@ -77,18 +47,13 @@ async function spin() {
 async function hero() {
   const out = path.join(OUT, "hero");
   fresh(out);
-  for (const name of ["ruby", "empty"]) {
-    const img = sharp(path.join(SRC, `pendant-${name}.png`));
-    await img.clone().resize(2048).webp({ quality: 80, effort: 6 }).toFile(path.join(out, `pendant-${name}.webp`));
-    // portrait phones: crop around the pendant
-    await img.clone().extract({ left: 1130, top: 0, width: 1500, height: 1530 }).resize(1100).webp({ quality: 76, effort: 6 }).toFile(path.join(out, `pendant-${name}-tall.webp`));
-  }
+  // The hero pendant is a hand-finished cut-out and lives in public/pendant.
   await sharp(path.join(SRC, "bride.png")).resize(2000).webp({ quality: 78, effort: 6 }).toFile(path.join(out, "bride.webp")).catch(() => console.log("no bride still"));
   console.log("hero", sizeOf(out));
 }
 
 async function products() {
-  const out = path.join(OUT, "products");
+  const out = path.join(OUT, "photos");
   fresh(out);
   const files = readdirSync(path.join(SRC, "products")).filter((f) => f.endsWith(".png"));
   await pool(files, (f) => sharp(path.join(SRC, "products", f)).resize(1600).webp({ quality: 82, effort: 6 }).toFile(path.join(out, f.replace(".png", ".webp"))), 4);
@@ -152,5 +117,5 @@ async function brand() {
   console.log("brand", sizeOf(out));
 }
 
-const jobs = { film, spin, hero, products, brand };
+const jobs = { spin, hero, products, brand };
 for (const [name, job] of Object.entries(jobs)) if (run(name)) await job();

@@ -6,82 +6,104 @@ import { gsap, prefersLessMotion, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { hasPassed, signal, when } from "@/lib/intro";
 import { pendantShader } from "./pendant.shader";
 
-// Where the ruby sits in each crop of the photograph, as fractions of the image.
-const WIDE = { suffix: "", aspect: 16 / 9, seat: 0.73, gem: [0.6914, 0.5686], radius: [0.0469, 0.1024] };
-const TALL = { suffix: "-tall", aspect: 1500 / 1530, seat: 0.5, gem: [0.5004, 0.5686], radius: [0.085, 0.1024] };
+/** The ruby's place in the cut-out picture, as fractions of it. */
+const GEM = { x: 0.5065, y: 0.5731 };
 
-export function PendantStage() {
-  const stage = useRef<HTMLDivElement>(null);
+/** Draws over the whole first screen; the still picture underneath sets its place and size, so CSS stays in charge of layout. */
+export function PendantStage({ className }: { className: string }) {
+  const still = useRef<HTMLImageElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const replay = useRef<() => void>(() => {});
 
   useGSAP((_, contextSafe) => {
     if (prefersLessMotion()) { signal("ready"); return; }
-    const abort = new AbortController();
-    const cut = window.matchMedia("(min-width: 56.25rem) and (orientation: landscape)").matches ? WIDE : TALL;
-    const state = { drop: 1, lock: 1, ring: 0, dive: 0, light: 0.9, x: 0, y: 0 };
-    let quad: GlQuad | null = null;
-    let visible = true;
-    let stopWaiting = () => {};
+    const abort = new AbortController(), picture = still.current!, el = canvas.current!, section = el.closest("section")!;
+    const state = { drop: 1, lock: 1, ring: 0, x: 0, y: 0, dive: 0 };
+    const hang = { angle: 0, speed: 0 };
+    let quad: GlQuad | null = null, visible = true, last = 0, stopWaiting = () => {};
+    let place = { at: [0, 0] as [number, number], size: 0.8 };
 
+    const measure = () => {
+      const box = el.getBoundingClientRect(), pic = picture.getBoundingClientRect();
+      if (!box.height) return;
+      place = { size: pic.height / box.height, at: [(pic.left + pic.width * GEM.x - box.left - box.width / 2) / box.height, -(pic.top + pic.height * GEM.y - box.top - box.height / 2) / box.height] };
+    };
     const play = contextSafe!(() => {
       gsap.killTweensOf(state, "drop,lock,ring");
       Object.assign(state, { drop: 0, lock: 0, ring: 0 });
       gsap.timeline()
-        .to(state, { drop: 1, duration: 1.25, ease: "power2.in" }, 0.15)
-        .to(state, { lock: 1, duration: 0.12, ease: "none" })
-        .to(state, { ring: 1, duration: 1.7, ease: "power2.out" }, "<")
-        .fromTo(canvas.current, { scale: 1.012 }, { scale: 1, duration: 0.9, ease: "elastic.out(1,0.35)" }, "<");
+        .to(state, { drop: 1, duration: 1.15, ease: "power2.in" }, 0.1)
+        .to(state, { lock: 1, duration: 0.1, ease: "none", onStart: () => { hang.speed += 0.16; } })
+        .to(state, { ring: 1, duration: 1.7, ease: "power2.out" }, "<");
     });
     replay.current = play;
 
     const draw = (time: number) => {
+      const step = Math.min(0.033, Math.max(0.001, time - last));
+      last = time;
       if (!quad || !visible) return;
+      // A damped pendulum: the cursor and the scroll push it, the chain brings it back.
+      hang.speed += (-26 * hang.angle - 2.3 * hang.speed) * step;
+      hang.angle += hang.speed * step;
       quad.resize(1.75);
-      // Crop so the gem always lands on its seat, whatever the shape of the screen.
-      const seen = canvas.current!.width / canvas.current!.height / cut.aspect;
-      const focus = seen < 1 ? gsap.utils.clamp(0, 1, (cut.gem[0] - cut.seat * seen) / (1 - seen)) : 0.5;
-      quad.draw({ uTime: time, uMouse: [state.x, state.y], uGem: cut.gem, uGemR: cut.radius, uAspect: cut.aspect, uFocus: focus, uDrop: state.drop, uLock: state.lock, uRing: state.ring, uDive: state.dive, uLight: state.light });
+      const turning = Math.sin(state.dive * Math.PI) * -0.62, calm = 1 - state.dive, look = 1 - 0.6 * state.dive;
+      quad.draw({
+        uTime: time, uAt: place.at, uSize: place.size, uMouse: [state.x, state.y],
+        uSwing: hang.angle * calm, uTurn: [(state.x * 0.42 + Math.sin(time * 0.55) * 0.13) * look + hang.angle * 1.6 * calm + turning, state.y * 0.16 * look],
+        uDrop: state.drop, uLock: state.lock, uRing: state.ring, uDive: state.dive, uZoom: 1 + Math.pow(state.dive, 1.7) * 2.5,
+      });
     };
 
-    Promise.all(["empty", "ruby"].map((name) => loadBitmap(`/hero/pendant-${name}${cut.suffix}.webp`, abort.signal)))
+    Promise.all(["empty", "ruby"].map((name) => loadBitmap(`/pendant/${name}.webp`, abort.signal)))
       .then(([empty, ruby]) => {
-        if (abort.signal.aborted || !canvas.current) return;
-        quad = GlQuad.create(canvas.current, pendantShader);
+        if (abort.signal.aborted) return;
+        quad = GlQuad.create(el, pendantShader, true);
         if (!quad) return;
         quad.texture("uEmpty", empty);
         quad.texture("uRuby", ruby);
         empty.close(); ruby.close();
-        // The loader is still up: wait with the setting empty. Otherwise arrive with the stone in place.
-        if (!hasPassed("open")) { state.drop = 0; state.lock = 0; stopWaiting = when("open", play); }
-        draw(0);
-        canvas.current.style.opacity = "1";
+        // Behind the curtain the setting waits empty, held to one side. When it opens, the pendant swings in and the stone falls.
+        if (!hasPassed("open")) {
+          Object.assign(state, { drop: 0, lock: 0 });
+          hang.angle = 0.1;
+          const hold = () => { hang.angle = 0.1; hang.speed = 0; };
+          gsap.ticker.add(hold);
+          const stop = when("open", () => { gsap.ticker.remove(hold); play(); });
+          stopWaiting = () => { stop(); gsap.ticker.remove(hold); };
+        }
+        measure();
         gsap.ticker.add(draw);
+        el.style.opacity = "1";
+        picture.style.opacity = "0";
       })
-      .catch(() => { /* the still photograph stays */ })
+      .catch(() => { /* the still picture stays */ })
       .finally(() => { if (!abort.signal.aborted) signal("ready"); });
 
     const x = gsap.quickTo(state, "x", { duration: 1.1, ease: "power3" }), y = gsap.quickTo(state, "y", { duration: 1.1, ease: "power3" });
+    let lastX = 0;
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
-      const box = stage.current!.getBoundingClientRect();
-      x(((e.clientX - box.left) / box.width) * 2 - 1); y(((e.clientY - box.top) / box.height) * 2 - 1);
+      x((e.clientX / window.innerWidth) * 2 - 1); y((e.clientY / window.innerHeight) * 2 - 1);
+      hang.speed += gsap.utils.clamp(-0.03, 0.03, (e.clientX - lastX) / -9000);
+      lastX = e.clientX;
     };
     window.addEventListener("pointermove", move, { passive: true });
-    // No cursor: the light wanders by itself.
+    // No cursor: the lamp wanders by itself, and a breeze keeps the chain moving.
     const drift = window.matchMedia("(hover: none)").matches
-      ? gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 3.5, ease: "sine.inOut" } }).fromTo(state, { x: -0.6, y: -0.5 }, { x: 0.6, y: 0.1 }).to(state, { x: -0.2, y: 0.5 })
+      ? gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 3.5, ease: "sine.inOut" } }).fromTo(state, { x: -0.6, y: -0.5 }, { x: 0.6, y: 0.1, onStart: () => { hang.speed += 0.05; } }).to(state, { x: -0.2, y: 0.5 })
       : null;
 
-    ScrollTrigger.create({ trigger: stage.current!.closest("section"), start: "top top", end: "bottom bottom", onUpdate: (self) => { state.dive = self.progress; } });
+    ScrollTrigger.create({ trigger: section, start: "top top", end: () => `+=${section.offsetHeight - 2 * window.innerHeight}`, onUpdate: (self) => { state.dive = self.progress; }, onRefresh: (self) => { state.dive = self.progress; } });
+    const size = new ResizeObserver(measure);
+    size.observe(el); size.observe(picture);
     const watcher = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; });
-    watcher.observe(stage.current!);
+    watcher.observe(el);
 
     return () => {
       abort.abort();
       stopWaiting();
       drift?.kill();
-      watcher.disconnect();
+      size.disconnect(); watcher.disconnect();
       gsap.ticker.remove(draw);
       window.removeEventListener("pointermove", move);
       quad?.destroy();
@@ -89,14 +111,14 @@ export function PendantStage() {
   });
 
   return (
-    <div ref={stage} className="absolute inset-x-0 top-0 h-[min(calc(108svh-21.5rem),142vw)] [container-type:size] [mask-image:linear-gradient(#000_78%,transparent)] easel:mx-auto easel:max-w-[calc(108svh-21.5rem)] easel:[mask-composite:intersect] easel:[mask-image:linear-gradient(#000_88%,transparent),linear-gradient(90deg,transparent,#000_14%,#000_86%,transparent)] aside:left-[46%] aside:h-full aside:[mask-image:linear-gradient(90deg,transparent,#000_22%)] desk:h-full desk:[mask-image:none]">
-      <picture>
-        <source media="(min-width: 56.25rem) and (orientation: landscape)" srcSet="/hero/pendant-ruby.webp" />
-        {/* Art-directed and already sized, so it skips next/image. This is the LCP image. */}
-        <img src="/hero/pendant-ruby-tall.webp" alt="Temple pendant in gold with twin peacocks, a ring of kemp stones and a ruby at the centre" fetchPriority="high" className="absolute inset-0 size-full object-cover desk:object-[min(0px,calc(73cqw-122.9cqh))_50%]" />
-      </picture>
-      <canvas ref={canvas} aria-hidden className="absolute inset-0 size-full opacity-0 transition-opacity duration-500" />
-      <button type="button" onClick={() => replay.current()} data-cursor="Drop" aria-label="Drop the ruby into its setting again" className="absolute left-1/2 top-[57%] size-32 -translate-x-1/2 -translate-y-1/2 rounded-full desk:left-[73%] desk:size-52" />
-    </div>
+    <>
+      <canvas ref={canvas} aria-hidden className="pointer-events-none absolute inset-0 z-20 size-full opacity-0" />
+      <div className={`absolute z-20 aspect-[753/1002] ${className}`}>
+        {/* Already cut and sized, so it skips next/image. This is the LCP image. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img ref={still} src="/pendant/ruby.webp" width={753} height={1002} alt="Temple pendant in gold with twin peacocks, a ring of kemp stones, pearl drops and a ruby at the centre" fetchPriority="high" className="size-full" />
+        <button type="button" onClick={() => replay.current()} data-cursor="Drop" aria-label="Drop the ruby into its setting again" className="absolute left-[38%] top-[45%] h-[24%] w-[26%] rounded-full motion-reduce:hidden" />
+      </div>
+    </>
   );
 }

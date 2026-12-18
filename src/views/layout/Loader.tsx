@@ -1,51 +1,55 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { signal, when } from "@/lib/intro";
+import { lotusCurtain, sikkuKolam } from "@/lib/kolam";
 import { lockScroll, unlockScroll } from "@/lib/scroll";
+import { shop } from "@/models/shop.model";
 
-const LONGEST_WAIT = 2.6;
+const LONGEST_WAIT = 4;
+const kolam = sikkuKolam(3);
 
-/** A jeweller's scale settling on exactly one gram while the hero loads. */
+/** The welcome drawn at every Tamil doorstep. Dots first, then one white line; then the door opens as a lotus. */
 export function Loader() {
   const root = useRef<HTMLDivElement>(null);
-  const reading = useRef<HTMLSpanElement>(null);
 
   useGSAP(() => {
     const html = document.documentElement;
     if (html.dataset.intro !== "play") { signal("open"); return; }
     lockScroll();
-    const weight = { grams: 0 };
-    const show = () => { if (reading.current) reading.current.textContent = weight.grams.toFixed(3); };
-    let heroReady = false, settled = false;
+    let heroReady = false, drawn = false;
 
-    const lift = () => {
-      if (!heroReady || !settled) return;
-      settled = false;
-      try { sessionStorage.setItem("mf-intro", "1"); } catch { /* private mode: it simply plays again */ }
+    const open = () => {
+      if (!heroReady || !drawn) return;
+      drawn = false;
+      const curtain = { open: 0 }, box = root.current!;
       gsap.timeline({ onComplete: () => { delete html.dataset.intro; } })
-        .to("[data-loader-body]", { y: -30, opacity: 0, duration: 0.45, ease: "power2.in" })
-        .to(root.current, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.95, ease: "expo.inOut" }, 0.2)
-        .add(() => { unlockScroll(); signal("open"); }, 0.6);
+        .to("[data-words]", { opacity: 0, y: 14, duration: 0.3, ease: "power2.in" })
+        .to("[data-kolam]", { rotation: 45, scale: 2.6, opacity: 0, duration: 1.1, ease: "power2.in" }, 0.05)
+        .to(curtain, { open: 1, duration: 1.25, ease: "power3.inOut", onUpdate: () => { box.style.clipPath = lotusCurtain(window.innerWidth, window.innerHeight, curtain.open); } }, 0.25)
+        .add(() => { unlockScroll(); signal("open"); }, 0.75);
     };
     gsap.timeline()
-      .from("[data-loader-body]", { opacity: 0, y: 16, duration: 0.5, ease: "power2.out" })
-      .to(weight, { grams: 1.018, duration: 0.95, ease: "power3.out", onUpdate: show }, 0.1)
-      .to(weight, { grams: 0.996, duration: 0.2, ease: "sine.inOut", onUpdate: show })
-      .to(weight, { grams: 1, duration: 0.2, ease: "sine.inOut", onUpdate: show })
-      .add(() => { settled = true; lift(); });
-    const stop = when("ready", () => { heroReady = true; lift(); });
-    const giveUp = gsap.delayedCall(LONGEST_WAIT, () => { heroReady = true; lift(); });
+      .from("[data-dot]", { scale: 0, transformOrigin: "50% 50%", duration: 0.35, ease: "back.out(2.5)", stagger: { amount: 0.4, from: "center", grid: "auto" } })
+      .fromTo("[data-line]", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.5, ease: "power1.inOut" }, 0.3)
+      .from("[data-words] > *", { opacity: 0, y: 14, duration: 0.6, stagger: 0.12, ease: "power2.out" }, 0.7)
+      .add(() => { drawn = true; open(); }, "+=0.15");
+    const stop = when("ready", () => { heroReady = true; open(); });
+    const giveUp = gsap.delayedCall(LONGEST_WAIT, () => { heroReady = true; open(); });
     return () => { stop(); giveUp.kill(); unlockScroll(); };
   }, { scope: root });
 
+  const half = kolam.size / 2;
   return (
-    <div ref={root} aria-hidden className="loader fixed inset-0 z-[85] place-items-center bg-wine [clip-path:inset(0)]">
-      <div data-loader-body className="flex flex-col items-center">
-        <Image src="/brand/monogram.webp" alt="" width={512} height={486} loading="eager" sizes="160px" className="w-36" />
-        <p className="mt-8 text-5xl font-light tabular-nums text-gild"><span ref={reading} className="inline-block min-w-[2.9em] text-right">0.000</span> g</p>
+    <div ref={root} aria-hidden className="loader fixed inset-0 z-[85] place-content-center justify-items-center bg-kaavi bg-[radial-gradient(circle_at_50%_42%,#6b1830,transparent_60%)] text-porcelain">
+      <svg data-kolam viewBox={`${-half} ${-half} ${kolam.size} ${kolam.size}`} className="w-[min(74vw,52svh)] overflow-visible">
+        {kolam.lines.map((line) => <path key={line} data-line d={line} pathLength={1} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeDasharray="1 1" strokeDashoffset="1" />)}
+        {kolam.dots.map(([x, y]) => <circle key={`${x} ${y}`} data-dot cx={x} cy={y} r="9" fill="currentColor" />)}
+      </svg>
+      <div data-words className="mt-[5svh] text-center">
+        <p lang="ta" className="font-tamil text-3xl lap:text-4xl">வணக்கம்</p>
+        <p className="mt-2 font-display text-xl lap:text-2xl">{shop.name}, {shop.address.line2.split(", ").at(-1)}</p>
       </div>
     </div>
   );

@@ -1,24 +1,22 @@
-import { getFamilies, getFeatured } from "@/controllers/catalogue.controller";
-import { chapters } from "@/models/film.model";
+import { getRooms, getShelves } from "@/controllers/catalogue.controller";
+import { Doors } from "@/views/home/Doors";
 import { Families } from "@/views/home/Families";
-import { Film } from "@/views/home/Film";
+import { Favourites } from "@/views/home/Favourites";
 import { Hero } from "@/views/home/Hero";
-import { Invitation } from "@/views/home/Invitation";
-import { Showcase } from "@/views/home/Showcase";
-import { Turntable } from "@/views/home/Turntable";
-import { Weight } from "@/views/home/Weight";
+import { Promises } from "@/views/home/Promises";
 import { Page } from "@/views/layout/Page";
+import { RecentlyViewed } from "@/views/product/RecentlyViewed";
 
+/** One scroll scene (Hero), then straight into the shop. */
 export default function HomePage() {
   return (
     <Page>
       <Hero />
-      <Film chapters={chapters} />
-      <Weight />
-      <Showcase pieces={getFeatured()} />
-      <Turntable />
-      <Families families={getFamilies()} />
-      <Invitation />
+      <Families rooms={getRooms()} />
+      <Favourites shelves={getShelves()} />
+      <RecentlyViewed />
+      <Doors />
+      <Promises />
     </Page>
   );
 }

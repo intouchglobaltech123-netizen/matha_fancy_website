@@ -1,24 +1,33 @@
-import { categories, type CategoryId } from "@/models/category.model";
-import { products, type Product } from "@/models/product.model";
+import { categories } from "@/models/category.model";
+import { newArrivals, products, weddingPicks, type Product } from "@/models/product.model";
 
 /** CONTROLLER — shapes the catalogue into exactly what each view draws. */
-export type PieceCard = Pick<Product, "slug" | "name" | "tamil" | "category" | "price" | "finish" | "tone"> & { image: string };
+export type PieceCard = Pick<Product, "slug" | "name" | "tamil" | "category" | "price" | "sizes" | "finish" | "tone" | "was" | "soldOut"> & { image: string };
 
-export const imageOf = (slug: string) => `/products/${slug}.webp`;
+export const imageOf = (slug: string) => `/photos/${slug}.webp`;
+/** The same piece with its background removed, to stand on a stage or lie on a tray. */
+export const cutoutOf = (slug: string) => `/pieces/${slug}.webp`;
 
-const toCard = ({ slug, name, tamil, category, price, finish, tone }: Product): PieceCard => ({ slug, name, tamil, category, price, finish, tone, image: imageOf(slug) });
+const toCard = ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut }: Product): PieceCard => ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut, image: imageOf(slug) });
 
-const FEATURED = ["kalyana-bridal-set", "maragatham-victorian", "thamarai-haram", "kovil-jhumka", "muthu-haram", "pazhaya-bangles", "maanga-attigai"];
-const FAMILY_COVER: Record<CategoryId, string> = {
-  haram: "iru-haram-combo", choker: "maanga-attigai", earrings: "kovil-jhumka", bangles: "kemp-kada", bridal: "kalyana-bridal-set", everyday: "pattampoochi-chain",
-};
-
-export function getFamilies() {
-  return categories.map((c) => ({ ...c, cover: imageOf(FAMILY_COVER[c.id]), count: products.filter((p) => p.category === c.id).length }));
+/** The shop as a row of rooms, one per family, with that family's pieces hung inside. */
+export function getRooms() {
+  return categories.map((c) => ({ ...c, pieces: products.filter((p) => p.category === c.id).map(toCard) }));
 }
-export type Family = ReturnType<typeof getFamilies>[number];
+export type Room = ReturnType<typeof getRooms>[number];
 
-export const getFeatured = () => FEATURED.map((slug) => toCard(products.find((p) => p.slug === slug)!));
+const pick = (slugs: string[]) => slugs.flatMap((slug) => findPiece(slug) ?? []);
+
+/** The tabbed shelf on the home page. */
+export const getShelves = () => [
+  { id: "new", name: "New arrivals", pieces: pick(newArrivals) },
+  { id: "thousand", name: "Under ₹1,000", pieces: products.filter((p) => p.price < 1000).map(toCard) },
+  { id: "wedding", name: "For the wedding", pieces: pick(weddingPicks) },
+];
+export type Shelf = ReturnType<typeof getShelves>[number];
+
+/** Whole percent off, or 0 when the piece is not on offer. */
+export const percentOff = ({ price, was }: Pick<PieceCard, "price" | "was">) => (was && was > price ? Math.round((1 - price / was) * 100) : 0);
 
 export const getCollection = () => ({ pieces: products.map(toCard), families: categories.map(({ id, name, tamil }) => ({ id, name, tamil })) });
 
@@ -34,3 +43,18 @@ export function getPiece(slug: string) {
   return { ...product, image: imageOf(slug), family: { id: family.id, name: family.name }, related };
 }
 export type PieceView = NonNullable<ReturnType<typeof getPiece>>;
+
+export const findPiece = (slug: string) => { const product = products.find((p) => p.slug === slug); return product ? toCard(product) : null; };
+
+/** Every word typed must appear somewhere in the piece: its name, family, finish or details. */
+export function searchPieces(query: string) {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  return products.filter((p) => {
+    const text = [p.name, p.tamil, categories.find((c) => c.id === p.category)!.name, p.finish, ...p.details].join(" ").toLowerCase();
+    return words.every((word) => text.includes(word));
+  }).map(toCard);
+}
+
+/** The cheapest thing in the shop, for "from" prices. */
+export const lowestPrice = Math.min(...products.map((p) => p.price));

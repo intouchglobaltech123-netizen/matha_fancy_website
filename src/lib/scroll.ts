@@ -6,4 +6,5 @@ let lenis: Lenis | null = null;
 export const setLenis = (instance: Lenis | null) => { lenis = instance; };
 export const getLenis = () => lenis;
 export const lockScroll = () => lenis?.stop();
-export const unlockScroll = () => lenis?.start();
+/** Only once the last open drawer has closed. */
+export const unlockScroll = () => { if (!document.querySelector("dialog[open]")) lenis?.start(); };
