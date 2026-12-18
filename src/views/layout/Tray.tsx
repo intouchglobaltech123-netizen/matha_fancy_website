@@ -81,10 +81,10 @@ export function Tray() {
 export function TrayButton() {
   const { count } = totalsOf(useBagLines());
   return (
-    <button type="button" onClick={openTray} aria-label={`Open my tray, ${count} ${count === 1 ? "piece" : "pieces"}`} className="relative flex min-h-11 items-center gap-2 font-medium transition-colors sm:ml-1 sm:border sm:border-gold sm:px-4 sm:hover:bg-gild sm:hover:text-wine [&:hover_[data-bag-icon]]:sm:text-wine">
-      <span data-bag-icon className="text-gild"><TrayIcon /></span>
+    <button type="button" onClick={openTray} aria-label={`Open my tray, ${count} ${count === 1 ? "piece" : "pieces"}`} className="relative flex min-h-11 items-center gap-2.5 font-semibold text-gild transition-[filter] duration-300 sm:facet sm:ml-1 sm:bg-[linear-gradient(100deg,#c08f3c,#f0d08a_48%,#cf9c43)] sm:pl-4 sm:pr-5 sm:text-wine sm:[--cut:0.55rem] sm:hover:brightness-110 sm:focus-visible:-outline-offset-4 sm:focus-visible:outline-wine">
+      <span data-bag-icon><TrayIcon /></span>
       <span className="hidden whitespace-nowrap sm:inline">My tray</span>
-      {count > 0 && <span className="max-sm:absolute max-sm:-top-0.5 max-sm:left-4 grid h-5 min-w-5 place-items-center rounded-full bg-gild px-1 text-[0.8125rem] font-semibold leading-none tabular-nums text-night">{count}</span>}
+      {count > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gild px-1 text-[0.8125rem] font-semibold leading-none tabular-nums text-night max-sm:absolute max-sm:-right-2.5 max-sm:-top-1 sm:bg-wine sm:text-gild">{count}</span>}
     </button>
   );
 }
