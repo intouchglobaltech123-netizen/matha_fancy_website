@@ -7,13 +7,14 @@ import { useEffect, useRef, useState } from "react";
 import { useSaved } from "@/lib/shop-state";
 import { shop } from "@/models/shop.model";
 import { notices } from "@/models/store.model";
-import { MenuIcon } from "@/views/ui/icons";
+import { HeartIcon, MenuIcon, PersonIcon } from "@/views/ui/icons";
 import { openMenu } from "./MenuDrawer";
 import { SearchButton } from "./Search";
 import { ShopPanel } from "./ShopPanel";
 import { TrayButton } from "./Tray";
 
 const item = "group relative block py-2 font-medium transition-colors hover:text-gild aria-[current=page]:text-gild";
+const icon = "relative size-11 place-items-center transition-colors hover:text-gild aria-[current=page]:text-gild";
 
 /** Always on screen, on every page. Only at the very top of the home page does it let the hero show through. */
 export function Header() {
@@ -43,15 +44,19 @@ export function Header() {
             <Image src="/brand/wordmark.webp" alt="" width={900} height={231} loading="eager" sizes="176px" />
           </Link>
         </div>
-        <nav aria-label="Main" className="flex items-center gap-2 sm:gap-5 lap:gap-8">
+        <nav aria-label="Main" className="flex items-center gap-2 sm:gap-4 xl:gap-7">
           <div className="hidden items-center lap:flex" onPointerEnter={(e) => e.pointerType === "mouse" && setShopOpen(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setShopOpen(false)}>
             <Link href="/collections" onClick={() => setShopOpen(false)} aria-current={here("/collections")} className={item}>Shop</Link>
             <button type="button" aria-label="Show jewellery types" aria-expanded={shopOpen} aria-controls="shop-panel" onClick={() => setShopOpen((o) => !o)} className="grid h-[4.75rem] w-8 place-items-center"><svg viewBox="0 0 16 16" aria-hidden className={`size-3 transition-transform duration-300 ${shopOpen ? "rotate-180" : ""}`}><path d="m2 5 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg></button>
             {shopOpen && <ShopPanel onPick={() => setShopOpen(false)} />}
           </div>
-          <Link href="/saved" aria-current={here("/saved")} className={`${item} hidden lap:block`}>Saved{saved > 0 && <span className="ml-1.5 tabular-nums text-gild">{saved}</span>}</Link>
+          <Link href="/collections#bridal" className={`${item} hidden lap:block`}>Bridal</Link>
           <Link href="/visit" aria-current={here("/visit")} className={`${item} hidden lap:block`}>Visit</Link>
           <SearchButton />
+          <div className="flex items-center sm:gap-1">
+            <Link href="/saved" aria-label={`Wishlist, ${saved} ${saved === 1 ? "piece" : "pieces"}`} title="Wishlist" aria-current={here("/saved")} className={`${icon} hidden sm:grid`}><HeartIcon />{saved > 0 && <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-gild px-1 text-[0.8125rem] font-semibold leading-none tabular-nums text-night">{saved}</span>}</Link>
+            <Link href="/account" aria-label="My account" title="My account" aria-current={here("/account")} className={`${icon} grid`}><PersonIcon /></Link>
+          </div>
           <TrayButton />
         </nav>
       </div>

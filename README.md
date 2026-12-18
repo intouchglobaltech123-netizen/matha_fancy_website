@@ -33,7 +33,7 @@ A new product needs one entry in `product.model.ts`, one photo, and one cut-out.
 
 ## How an order works
 
-There is no server and no online payment yet. The tray, saved pieces and orders live in the buyer's own browser (`src/lib/shop-state.ts`). Checkout opens WhatsApp with the order written out to the shop's number, and the shop confirms stock and payment there. A single piece, or a whole tray, can also be sent without the checkout.
+There is no server and no online payment yet. The tray, wishlist, orders and account details live in the buyer's own browser (`src/lib/shop-state.ts`). Checkout opens WhatsApp with the order written out to the shop's number, and the shop confirms stock and payment there. A single piece, or a whole tray, can also be sent without the checkout.
 
 ## The scroll scene
 

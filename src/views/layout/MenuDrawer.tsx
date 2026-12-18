@@ -14,7 +14,7 @@ const dialog = () => document.getElementById(ID) as HTMLDialogElement | null;
 export const openMenu = () => { dialog()?.showModal(); lockScroll(); };
 const close = () => dialog()?.close();
 const rooms = getRooms();
-const pages = [["Home", "/"], ["Saved pieces", "/saved"], ["Your orders", "/orders"], ["Help", "/help"], ["Visit the shop", "/visit"]] as const;
+const pages = [["Home", "/"], ["Wishlist", "/saved"], ["My account", "/account"], ["Your orders", "/orders"], ["Help", "/help"], ["Visit the shop", "/visit"]] as const;
 
 /** The whole site in one list, for phones and tablets. */
 export function MenuDrawer() {

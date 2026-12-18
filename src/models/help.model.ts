@@ -24,6 +24,6 @@ export const help = [
     { ask: "Which bangle size am I?", say: "Measure across the inside of a bangle that fits you: 57 mm is 2.4, 60 mm is 2.6 and 64 mm is 2.8." },
   ] },
   { id: "privacy", name: "Your details", answers: [
-    { ask: "What do you keep about me?", say: "Your tray, saved pieces and orders stay in your own browser. We receive your name, number and address only when you send the order on WhatsApp." },
+    { ask: "What do you keep about me?", say: "Your tray, wishlist, orders, name and address stay in your own browser, and you can remove them on the My account page. We receive your name, number and address only when you send the order on WhatsApp." },
   ] },
 ] as const;

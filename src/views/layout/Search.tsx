@@ -19,7 +19,7 @@ const open = () => {
   lockScroll();
 };
 const close = () => dialog()?.close();
-const places = [{ href: "/saved", label: "Saved pieces" }, { href: "/orders", label: "Your orders" }, { href: "/help", label: "Help" }, { href: "/visit", label: "Visit the shop" }];
+const places = [{ href: "/saved", label: "Wishlist" }, { href: "/account", label: "My account" }, { href: "/orders", label: "Your orders" }, { href: "/help", label: "Help" }, { href: "/visit", label: "Visit the shop" }];
 const tries = ["Pearl", "Kemp", "Antique", "Peacock"];
 const families = getRooms();
 
@@ -71,7 +71,7 @@ export function Search() {
 /** On a desktop it looks like the search box it opens; on a phone there is room for the glass only. */
 export function SearchButton() {
   return (
-    <button type="button" onClick={open} aria-label="Search and menu" className="flex size-11 items-center justify-center gap-3 transition-colors hover:text-gild lap:h-11 lap:w-64 lap:justify-start lap:bg-porcelain/12 lap:px-4 lap:hover:bg-porcelain/20">
+    <button type="button" onClick={open} aria-label="Search and menu" className="flex size-11 items-center justify-center gap-3 transition-colors hover:text-gild lap:h-11 lap:w-52 xl:w-64 lap:justify-start lap:bg-porcelain/12 lap:px-4 lap:hover:bg-porcelain/20">
       <SearchIcon /><span className="hidden text-[0.9375rem] lap:inline">Search jewellery</span>
     </button>
   );

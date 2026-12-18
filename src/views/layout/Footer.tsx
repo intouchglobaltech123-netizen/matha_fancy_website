@@ -5,7 +5,7 @@ import { shop } from "@/models/shop.model";
 import { OpenNow } from "@/views/ui/OpenNow";
 import { SocialIcon } from "@/views/ui/SocialIcon";
 
-const pages = [["Shop", "/collections"], ["Saved", "/saved"], ["Your orders", "/orders"], ["Help", "/help"], ["Visit", "/visit"]] as const;
+const pages = [["Shop", "/collections"], ["Wishlist", "/saved"], ["Account", "/account"], ["Help", "/help"], ["Visit", "/visit"]] as const;
 const social = [["Instagram", "instagram"], ["YouTube", "youtube"], ["Facebook", "facebook"]] as const;
 
 /** Small and centred: the shop's monogram hangs on the hem like a pendant, with the few links still needed below it. */
@@ -27,7 +27,6 @@ export function Footer() {
         </address>
         <ul className="flex gap-2.5">{social.map(([label, id]) => <li key={id}><a href={shop.social[id]} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-10 place-items-center rounded-full border border-gold/60 text-gild transition-colors hover:bg-gild hover:text-wine"><SocialIcon name={id} /></a></li>)}</ul>
         </div>
-        <p className="mx-auto mt-3 max-w-[40ch] px-6 text-sm text-mist sm:max-w-none lap:px-24">Design preview: photos are computer-generated, and some prices and the delivery charge are samples.</p>
       </div>
     </footer>
   );

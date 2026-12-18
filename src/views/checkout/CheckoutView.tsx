@@ -7,7 +7,7 @@ import { useId, useState, type FormEvent, type HTMLAttributes } from "react";
 import { totalsOf } from "@/controllers/bag.controller";
 import { checkDetails, emptyDetails, makeOrder, orderLink, type Details } from "@/controllers/order.controller";
 import { formatPrice } from "@/lib/format";
-import { emptyBag, keepOrder, setQty, useBagLines } from "@/lib/shop-state";
+import { emptyBag, keepOrder, rememberMe, setQty, useBagLines, useMe } from "@/lib/shop-state";
 import { store, type Fulfilment, type Payment } from "@/models/store.model";
 import { Stepper } from "@/views/shop/Stepper";
 import { Totals } from "@/views/shop/Totals";
@@ -29,7 +29,9 @@ export function CheckoutView() {
   const id = useId();
   const [how, setHow] = useState<Fulfilment>("delivery");
   const [pay, setPay] = useState<Payment>("upi");
-  const [details, setDetails] = useState<Details>(emptyDetails);
+  const me = useMe();
+  const [typed, setTyped] = useState<Partial<Details>>({});
+  const details: Details = { ...emptyDetails, ...me, ...typed };
   const [tried, setTried] = useState(false);
   const problems = tried ? checkDetails(details, how) : {};
   const totals = totalsOf(lines, how);
@@ -45,6 +47,8 @@ export function CheckoutView() {
     const chat = window.open(orderLink(order), "_blank");
     if (chat) chat.opener = null;
     keepOrder({ ...order, sent: Boolean(chat) });
+    rememberMe(details);
+    setTyped({});
     emptyBag();
     setTried(false);
     router.push("/orders");
@@ -61,7 +65,7 @@ export function CheckoutView() {
   const field = ({ key, label, complete, mode, type = "text", span }: Field) => (
     <div key={key} className={span ? "sm:col-span-2" : ""}>
       <label htmlFor={`${id}-${key}`} className="field-label">{label}</label>
-      <input id={`${id}-${key}`} name={key} type={type} inputMode={mode} autoComplete={complete} value={details[key]} onChange={(e) => setDetails({ ...details, [key]: e.target.value })} aria-invalid={Boolean(problems[key])} aria-describedby={problems[key] ? `${id}-${key}-why` : undefined} className="field mt-1 [color-scheme:light]" />
+      <input id={`${id}-${key}`} name={key} type={type} inputMode={mode} autoComplete={complete} value={details[key]} onChange={(e) => setTyped({ ...typed, [key]: e.target.value })} aria-invalid={Boolean(problems[key])} aria-describedby={problems[key] ? `${id}-${key}-why` : undefined} className="field mt-1 [color-scheme:light]" />
       {problems[key] && <p id={`${id}-${key}-why`} className="mt-1 text-[0.9375rem] font-semibold text-[#a3183a]">{problems[key]}</p>}
     </div>
   );
@@ -85,7 +89,7 @@ export function CheckoutView() {
               {[...person, ...(how === "delivery" ? place : [])].map(field)}
               <div className="sm:col-span-2">
                 <label htmlFor={`${id}-note`} className="field-label">Note for the shop, if any</label>
-                <textarea id={`${id}-note`} rows={2} value={details.note} onChange={(e) => setDetails({ ...details, note: e.target.value })} placeholder="Wedding date, gift wrapping, a colour to match" className="field mt-1 [color-scheme:light] placeholder:text-ink/60" />
+                <textarea id={`${id}-note`} rows={2} value={details.note} onChange={(e) => setTyped({ ...typed, note: e.target.value })} placeholder="Wedding date, gift wrapping, a colour to match" className="field mt-1 [color-scheme:light] placeholder:text-ink/60" />
               </div>
             </div>
           </fieldset>

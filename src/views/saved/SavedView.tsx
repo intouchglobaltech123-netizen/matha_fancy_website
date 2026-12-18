@@ -10,7 +10,7 @@ export function SavedView() {
   const pieces = useSaved().flatMap((slug) => findPiece(slug) ?? []);
   return (
     <section className="gutter min-h-svh bg-porcelain pb-28 pt-32 text-ink lap:pb-40 lap:pt-44">
-      <h1 className="text-title">Saved pieces</h1>
+      <h1 className="text-title">Your wishlist</h1>
       {pieces.length === 0 ? (
         <>
           <p className="mt-6 max-w-[40ch] text-lede">Tap the heart on any piece to keep it here while you decide.</p>

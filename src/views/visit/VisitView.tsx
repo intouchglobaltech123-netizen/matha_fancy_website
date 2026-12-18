@@ -1,35 +1,50 @@
 import Image from "next/image";
 import Link from "next/link";
-import { generalEnquiry, mapsLink } from "@/controllers/enquiry.controller";
+import { generalEnquiry, mapEmbed, mapsLink } from "@/controllers/enquiry.controller";
+import { archClip } from "@/lib/arch";
 import { shop } from "@/models/shop.model";
-import { Magnetic } from "@/views/motion/Magnetic";
 import { OpenNow } from "@/views/ui/OpenNow";
+import { AskAhead } from "./AskAhead";
+
+const row = "border-t border-ink/20 py-5 first:border-0 first:pt-0 last:pb-0";
 
 export function VisitView() {
   return (
-    <div className="relative overflow-hidden bg-night">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[80svh] [mask-image:linear-gradient(#000_55%,transparent)] lap:left-[38%] lap:h-svh">
-        <Image src="/hero/haram.avif" alt="" fill preload sizes="(min-width: 900px) 70vw, 100vw" className="object-cover opacity-70 lap:opacity-100 lap:[mask-image:linear-gradient(90deg,transparent,#000_30%)]" />
-      </div>
-      <section className="gutter relative flex min-h-svh flex-col justify-end pb-16 pt-32 lap:justify-center lap:pb-0">
-        <h1 className="text-hero lap:max-w-[40vw]">1023, Brough Road</h1>
-        <address className="mt-6 text-lede not-italic text-mist">{shop.address.line2}, {shop.address.region}</address>
-        <p className="mt-2 text-lede"><OpenNow /></p>
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Magnetic><a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="btn btn-gold facet">Get directions</a></Magnetic>
-          <a href={`tel:+${shop.whatsapp}`} className="thread">Call {shop.phoneDisplay}</a>
+    <div className="bg-porcelain text-ink">
+      <section className="gutter grid items-center gap-x-[6vw] gap-y-12 pb-16 pt-32 lap:min-h-svh lap:grid-cols-[1.1fr_0.9fr] lap:pb-14 lap:pt-36">
+        <div>
+          <p className="facet inline-block bg-wine px-5 py-2.5 font-medium text-porcelain [--cut:0.5rem]"><OpenNow /></p>
+          <h1 className="mt-6 max-w-[11ch] text-hero leading-[1.02]">Come and try it on</h1>
+          <p className="mt-6 max-w-[38ch] text-lede">See the colour in daylight, feel the weight, and match it to your saree at our shop on Brough Road, Erode.</p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="btn btn-wine facet">Get directions</a>
+            <a href={`tel:+${shop.whatsapp}`} className="thread">Call {shop.phoneDisplay}</a>
+          </div>
+        </div>
+        <div className="relative mx-auto aspect-[4/5] w-full max-w-[25rem] bg-gold lap:max-w-[min(30rem,62svh)]" style={{ clipPath: archClip }}>
+          <div className="absolute inset-[5px] bg-night" style={{ clipPath: archClip }}><Image src="/hero/haram.avif" alt="Temple haram with green and ruby stones" fill preload sizes="(min-width: 900px) 30rem, 90vw" className="object-cover" /></div>
         </div>
       </section>
-      <section className="gutter relative grid gap-14 pb-28 pt-10 lap:grid-cols-2 lap:gap-[8vw] lap:pb-40 lap:pt-24">
-        <div>
-          <h2 className="max-w-[14ch] text-title">Can&rsquo;t come in? Order from home.</h2>
-        </div>
-        <div className="max-w-[52ch] text-lede text-mist lap:pt-3">
-          <p>Fill your tray, give us your address and send the order on WhatsApp. The shop checks stock and replies to confirm before you pay anything.</p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 text-porcelain">
-            <Link href="/collections" className="btn btn-gold facet">Shop the collection</Link>
-            <a href={generalEnquiry()} target="_blank" rel="noopener noreferrer" className="thread">Ask a question instead</a>
+
+      <section aria-labelledby="find" className="gutter pb-20 lap:pb-28">
+        <h2 id="find" className="text-title">Find us</h2>
+        <div className="mt-8 grid gap-8 lap:grid-cols-[1fr_1.7fr] lap:gap-12">
+          <dl>
+            <div className={row}><dt className="font-display text-2xl">Address</dt><dd className="mt-1.5">{shop.address.line1}<br />{shop.address.line2}, {shop.address.region}</dd></div>
+            <div className={row}><dt className="font-display text-2xl">Hours</dt><dd className="mt-1.5">{shop.hours.days}<br />{shop.hours.label}</dd></div>
+            <div className={row}><dt className="font-display text-2xl">Phone and WhatsApp</dt><dd className="mt-1.5 flex flex-wrap gap-x-6 gap-y-2"><a href={`tel:+${shop.whatsapp}`} className="thread">{shop.phoneDisplay}</a><a href={generalEnquiry()} target="_blank" rel="noopener noreferrer" className="thread">Message us</a></dd></div>
+          </dl>
+          <div className="relative min-h-[22rem] overflow-hidden border-[3px] border-gold bg-blush lap:min-h-[27rem]">
+            <a href={mapsLink()} target="_blank" rel="noopener noreferrer" className="absolute inset-0 grid place-content-center justify-items-center gap-3 text-center"><svg viewBox="0 0 24 24" aria-hidden className="size-12 text-wine" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M12 21.500c4.700-5.200 7-8.900 7-12a7 7 0 1 0-14 0c0 3.100 2.300 6.800 7 12Z" /><circle cx="12" cy="9.500" r="2.500" /></svg><span className="font-display text-2xl">Matha Fancy, Brough Road</span><span className="thread">Open in Google Maps</span></a>
+            <iframe src={mapEmbed()} title="Map of Matha Fancy, Brough Road, Erode" loading="lazy" referrerPolicy="no-referrer-when-downgrade" className="absolute inset-0 size-full border-0" />
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="ahead" className="gutter pb-28 lap:pb-36">
+        <div className="facet grid gap-x-16 gap-y-10 bg-[radial-gradient(ellipse_at_30%_20%,#6b1830,#3f0c1c_60%,#2a0612)] px-7 py-10 text-porcelain [--cut:1.4rem] lap:grid-cols-2 lap:px-14 lap:py-14">
+          <div><h2 id="ahead" className="text-chapter">Tell us before you come</h2><p className="mt-3 max-w-[40ch] text-mist">Tap the heart on pieces you like, then send us the list. We will tell you if they are in stock.</p><AskAhead /></div>
+          <div className="border-t border-gold/40 pt-10 lap:border-l lap:border-t-0 lap:pl-16 lap:pt-0"><h2 className="text-chapter">Can&rsquo;t come in?</h2><p className="mt-3 max-w-[40ch] text-mist">Order from home on WhatsApp. The shop checks stock and confirms before you pay anything.</p><p className="mt-7"><Link href="/collections" className="btn btn-gold facet">Shop the collection</Link></p></div>
         </div>
       </section>
     </div>
