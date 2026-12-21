@@ -1,4 +1,5 @@
 import { getRooms, getShelves } from "@/controllers/catalogue.controller";
+import { About } from "@/views/home/About";
 import { BridalSet } from "@/views/home/BridalSet";
 import { Families } from "@/views/home/Families";
 import { Favourites } from "@/views/home/Favourites";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <RecentlyViewed />
       <BridalSet />
       <Reels />
+      <About />
       <Promises />
     </Page>
   );
