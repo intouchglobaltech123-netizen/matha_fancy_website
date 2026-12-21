@@ -96,42 +96,42 @@ export const products: readonly Product[] = [
     slug: "mullai-necklace", name: "Mullai Necklace", tamil: "முல்லை நெக்லஸ்", category: "choker", price: 1250, priceFrom: "sample",
     finish: "Bright gold", details: ["Rows of jasmine-bud drops", "Fine woven band", "Sits close at the collarbone"],
     story: "A fringe of golden buds that catches light from every side. As easy with a silk saree as with a cotton one.", tone: "#eddfbe",
-    more: ["mullai-necklace-2", "mullai-necklace-3"],
+    more: ["mullai-necklace-1", "mullai-necklace-2", "mullai-necklace-3"],
   },
   {
     slug: "pirai-bangles", name: "Pirai Bangles", tamil: "பிறை வளையல்", category: "bangles", price: 850, priceFrom: "sample", sizes: ["2.4", "2.6", "2.8"],
     finish: "Bright gold", details: ["Set of four", "Crescent-moon links", "Small ruby and white stones"],
-    story: "Little crescents linked hand to hand, with a stone set in each. Wear all four, or split them between two wrists.", tone: "#eddfbe",
+    story: "Little crescents linked hand to hand, with a stone set in each. Wear all four, or split them between two wrists.", tone: "#eddfbe", more: ["pirai-bangles-1"],
   },
   {
     slug: "butterfly-bangle", name: "Butterfly Bangle", tamil: "பட்டாம்பூச்சி வளையல்", category: "bangles", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Premium gold finish", details: ["Single openable bangle", "Black and white enamel butterflies", "Light and comfortable"],
-    story: "Two little butterflies settle on a slim gold band. Easy to slip on, smart enough for every occasion.", tone: "#eddfbe",
+    story: "Two little butterflies settle on a slim gold band. Easy to slip on, smart enough for every occasion.", tone: "#eddfbe", more: ["butterfly-bangle-1"],
   },
   {
     slug: "emerald-stone-bangles", name: "Pachai Kal Bangles", tamil: "பச்சைக்கல் வளையல்", category: "bangles", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Gold with stones", details: ["Pair of bangles", "Emerald green and white cut stones", "Slim gold band"],
-    story: "Long white stones and green squares run down the front of a fine band, a pair made for silk sarees.", tone: "#eddfbe",
+    story: "Long white stones and green squares run down the front of a fine band, a pair made for silk sarees.", tone: "#eddfbe", more: ["emerald-stone-bangles-1"],
   },
   {
     slug: "mayil-chandbali", name: "Mayil Chandbali", tamil: "மயில் சாந்த்பாலி", category: "earrings", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Antique gold", details: ["Moon-shaped chandbali", "Three hanging jhumkas", "Pearl drops"],
-    story: "A peacock inside a crescent moon, with three little bells and pearls swinging below.", tone: "#eddfbe",
+    story: "A peacock inside a crescent moon, with three little bells and pearls swinging below.", tone: "#eddfbe", more: ["mayil-chandbali-1"],
   },
   {
     slug: "red-jhumka-ear-chain", name: "Red Jhumka with Ear Chain", tamil: "சிவப்பு ஜிமிக்கி", category: "earrings", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Antique gold", details: ["Jhumka with ear chain (mattal)", "Red bead drops", "Round red stud top"],
-    story: "A full jhumka with its own chain that sweeps back into the hair. New in the shop.", tone: "#eddfbe",
+    story: "A full jhumka with its own chain that sweeps back into the hair. New in the shop.", tone: "#eddfbe", noCutout: true,
   },
   {
-    slug: "pachai-necklace-set", name: "Pachai Necklace Set", tamil: "பச்சை நெக்லஸ் செட்", category: "choker", price: 0, priceFrom: "sample", askPrice: true, noCutout: true,
+    slug: "pachai-necklace-set", name: "Pachai Necklace Set", tamil: "பச்சை நெக்லஸ் செட்", category: "choker", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Antique gold", details: ["Necklace and matching earrings", "Green drop stones", "Adjustable chain"],
-    story: "A row of green drops in beaded antique gold, with earrings to match.", tone: "#eddfbe",
+    story: "A row of green drops in beaded antique gold, with earrings to match.", tone: "#eddfbe", more: ["pachai-necklace-set-1"],
   },
   {
     slug: "oxidised-pearl-set", name: "Oxidised Pearl Choker Set", tamil: "முத்து சோக்கர் செட்", category: "choker", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Oxidised silver", details: ["Five-row pearl choker", "Large flower pendant", "Matching jhumkas"],
-    story: "Rows of pearls meet a carved oxidised pendant. For when gold is not the mood.", tone: "#eddfbe",
+    story: "Rows of pearls meet a carved oxidised pendant. For when gold is not the mood.", tone: "#eddfbe", more: ["oxidised-pearl-set-1"],
   },
   {
     slug: "crystal-anklet", name: "Crystal Anklet", tamil: "கொலுசு", category: "fancy", price: 120, priceFrom: "shop", noCutout: true,
@@ -139,9 +139,9 @@ export const products: readonly Product[] = [
     story: "A thin chain of tiny coloured crystals that catches light as you walk.", tone: "#eddfbe",
   },
   {
-    slug: "bow-hair-clips", name: "Bow Hair Clips", tamil: "ஹேர் கிளிப்", category: "fancy", price: 0, priceFrom: "sample", askPrice: true, noCutout: true,
+    slug: "bow-hair-clips", name: "Bow Hair Clips", tamil: "ஹேர் கிளிப்", category: "fancy", price: 0, priceFrom: "sample", askPrice: true,
     finish: "Crystal", details: ["Bow-shaped hair clip", "Six colours", "Crystal stones"],
-    story: "Sparkling bows in pink, lilac, rose, peach, green and candy pink. Tell us the colour you want.", tone: "#eddfbe",
+    story: "Sparkling bows in pink, lilac, rose, peach, green and candy pink. Tell us the colour you want.", tone: "#eddfbe", more: ["bow-hair-clips-1"],
   },
 ];
 
