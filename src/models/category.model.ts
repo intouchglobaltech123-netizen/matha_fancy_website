@@ -6,6 +6,7 @@ export const categories = [
   { id: "bangles", name: "Bangles", tamil: "வளையல்", line: "Antique stacks and stone kadas." },
   { id: "bridal", name: "Bridal", tamil: "மணமகள்", line: "Complete sets, matched piece to piece." },
   { id: "everyday", name: "Everyday", tamil: "தினசரி", line: "Fine chains light enough to forget." },
+  { id: "fancy", name: "Fancy", tamil: "ஃபேன்சி", line: "Anklets, hair clips and little extras." },
 ] as const;
 
 export type CategoryId = (typeof categories)[number]["id"];

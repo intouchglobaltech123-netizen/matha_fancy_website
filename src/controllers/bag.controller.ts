@@ -12,7 +12,7 @@ export const clampQty = (qty: number) => Math.min(store.maxPerPiece, Math.max(1,
 export function toLines(entries: readonly BagEntry[]): BagLine[] {
   return entries.flatMap((entry) => {
     const piece = findPiece(entry.slug);
-    if (!piece || piece.soldOut || (piece.sizes && !piece.sizes.includes(entry.size ?? ""))) return [];
+    if (!piece || piece.soldOut || piece.askPrice || (piece.sizes && !piece.sizes.includes(entry.size ?? ""))) return [];
     const qty = clampQty(entry.qty);
     return [{ ...entry, qty, key: keyOf(entry), piece, total: piece.price * qty }];
   });

@@ -2,7 +2,7 @@ import { categories } from "@/models/category.model";
 import { newArrivals, products, weddingPicks, type Product } from "@/models/product.model";
 
 /** CONTROLLER — shapes the catalogue into exactly what each view draws. */
-export type PieceCard = Pick<Product, "slug" | "name" | "tamil" | "category" | "price" | "sizes" | "finish" | "tone" | "was" | "soldOut"> & { image: string };
+export type PieceCard = Pick<Product, "slug" | "name" | "tamil" | "category" | "price" | "sizes" | "finish" | "tone" | "was" | "soldOut" | "askPrice" | "noCutout"> & { image: string };
 
 export const imageOf = (slug: string) => `/photos/${slug}.webp`;
 /** The same piece with its background removed, to stand on a stage or lie on a tray. */
@@ -10,7 +10,7 @@ export const cutoutOf = (slug: string) => `/pieces/${slug}.webp`;
 /** A 320 px copy, served as it is, so menus and the tray fill at once. */
 export const smallCutoutOf = (slug: string) => `/pieces/small/${slug}.webp`;
 
-const toCard = ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut }: Product): PieceCard => ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut, image: imageOf(slug) });
+const toCard = ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut, askPrice, noCutout }: Product): PieceCard => ({ slug, name, tamil, category, price, sizes, finish, tone, askPrice, noCutout, was, soldOut, image: imageOf(slug) });
 
 /** The shop as a row of rooms, one per family, with that family's pieces hung inside. */
 export function getRooms() {
@@ -23,7 +23,7 @@ const pick = (slugs: string[]) => slugs.flatMap((slug) => findPiece(slug) ?? [])
 /** The tabbed shelf on the home page. */
 export const getShelves = () => [
   { id: "new", name: "New arrivals", pieces: pick(newArrivals) },
-  { id: "thousand", name: "Under ₹1,000", pieces: products.filter((p) => p.price < 1000).map(toCard) },
+  { id: "thousand", name: "Under ₹1,000", pieces: products.filter((p) => !p.askPrice && p.price < 1000).map(toCard) },
   { id: "wedding", name: "For the wedding", pieces: pick(weddingPicks) },
 ];
 export type Shelf = ReturnType<typeof getShelves>[number];

@@ -2,8 +2,9 @@ import { percentOff, type PieceCard } from "@/controllers/catalogue.controller";
 import { Price } from "./Price";
 
 /** The price. On offer, the old price is struck through beside it. */
-export function PriceTag({ piece }: { piece: Pick<PieceCard, "price" | "was"> }) {
+export function PriceTag({ piece }: { piece: Pick<PieceCard, "price" | "was" | "askPrice"> }) {
   const off = percentOff(piece);
+  if (piece.askPrice) return <span>Ask for price</span>;
   return (
     <span className="inline-flex flex-wrap items-baseline gap-x-2.5">
       {off > 0 && <span className="sr-only">Now </span>}<Price value={piece.price} />

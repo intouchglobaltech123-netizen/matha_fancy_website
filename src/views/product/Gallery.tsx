@@ -18,7 +18,7 @@ export function Gallery({ piece }: { piece: PieceView }) {
     { name: "Photo", kind: "photo", thumb: <Image src={piece.image} alt="" fill loading="eager" sizes="80px" className="object-cover" /> },
     ...extras.map((src, i) => ({ name: `Photo ${i + 2}`, kind: src, thumb: <Image src={src} alt="" fill loading="eager" sizes="80px" className="object-cover" /> })),
     { name: "Close up", kind: "close", thumb: <Image src={piece.image} alt="" fill loading="eager" sizes="200px" className="scale-[2.2] object-cover" /> },
-    { name: "On velvet", kind: "velvet", thumb: <span className={`absolute inset-0 ${velvet}`}><Image src={smallCutoutOf(piece.slug)} alt="" fill unoptimized loading="eager" className="object-contain" /></span> },
+    ...(piece.noCutout ? [] : [{ name: "On velvet", kind: "velvet", thumb: <span className={`absolute inset-0 ${velvet}`}><Image src={smallCutoutOf(piece.slug)} alt="" fill unoptimized loading="eager" className="object-contain" /></span> }]),
   ];
   const kind = views[at]?.kind ?? "photo";
   return (

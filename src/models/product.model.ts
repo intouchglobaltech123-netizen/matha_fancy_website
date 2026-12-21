@@ -26,6 +26,10 @@ export type Product = {
   finish: string;
   details: string[];
   story: string;
+  /** No price yet: the piece shows "Ask for price" and is ordered on WhatsApp. Put the price in and remove this. */
+  askPrice?: true;
+  /** The photo has no clean cut-out in /public/pieces, so the photo itself is used. */
+  noCutout?: true;
   /** More photographs, in /public/photos/extra, shown after the main one on the product page. */
   more?: string[];
   /** average colour, shown while the photo loads */
@@ -99,9 +103,49 @@ export const products: readonly Product[] = [
     finish: "Bright gold", details: ["Set of four", "Crescent-moon links", "Small ruby and white stones"],
     story: "Little crescents linked hand to hand, with a stone set in each. Wear all four, or split them between two wrists.", tone: "#eddfbe",
   },
+  {
+    slug: "butterfly-bangle", name: "Butterfly Bangle", tamil: "பட்டாம்பூச்சி வளையல்", category: "bangles", price: 0, priceFrom: "sample", askPrice: true,
+    finish: "Premium gold finish", details: ["Single openable bangle", "Black and white enamel butterflies", "Light and comfortable"],
+    story: "Two little butterflies settle on a slim gold band. Easy to slip on, smart enough for every occasion.", tone: "#eddfbe",
+  },
+  {
+    slug: "emerald-stone-bangles", name: "Pachai Kal Bangles", tamil: "பச்சைக்கல் வளையல்", category: "bangles", price: 0, priceFrom: "sample", askPrice: true,
+    finish: "Gold with stones", details: ["Pair of bangles", "Emerald green and white cut stones", "Slim gold band"],
+    story: "Long white stones and green squares run down the front of a fine band, a pair made for silk sarees.", tone: "#eddfbe",
+  },
+  {
+    slug: "mayil-chandbali", name: "Mayil Chandbali", tamil: "மயில் சாந்த்பாலி", category: "earrings", price: 0, priceFrom: "sample", askPrice: true,
+    finish: "Antique gold", details: ["Moon-shaped chandbali", "Three hanging jhumkas", "Pearl drops"],
+    story: "A peacock inside a crescent moon, with three little bells and pearls swinging below.", tone: "#eddfbe",
+  },
+  {
+    slug: "red-jhumka-ear-chain", name: "Red Jhumka with Ear Chain", tamil: "சிவப்பு ஜிமிக்கி", category: "earrings", price: 0, priceFrom: "sample", askPrice: true,
+    finish: "Antique gold", details: ["Jhumka with ear chain (mattal)", "Red bead drops", "Round red stud top"],
+    story: "A full jhumka with its own chain that sweeps back into the hair. New in the shop.", tone: "#eddfbe",
+  },
+  {
+    slug: "pachai-necklace-set", name: "Pachai Necklace Set", tamil: "பச்சை நெக்லஸ் செட்", category: "choker", price: 0, priceFrom: "sample", askPrice: true, noCutout: true,
+    finish: "Antique gold", details: ["Necklace and matching earrings", "Green drop stones", "Adjustable chain"],
+    story: "A row of green drops in beaded antique gold, with earrings to match.", tone: "#eddfbe",
+  },
+  {
+    slug: "oxidised-pearl-set", name: "Oxidised Pearl Choker Set", tamil: "முத்து சோக்கர் செட்", category: "choker", price: 0, priceFrom: "sample", askPrice: true,
+    finish: "Oxidised silver", details: ["Five-row pearl choker", "Large flower pendant", "Matching jhumkas"],
+    story: "Rows of pearls meet a carved oxidised pendant. For when gold is not the mood.", tone: "#eddfbe",
+  },
+  {
+    slug: "crystal-anklet", name: "Crystal Anklet", tamil: "கொலுசு", category: "fancy", price: 120, priceFrom: "shop", noCutout: true,
+    finish: "Gold with crystals", details: ["Single anklet", "Small coloured crystals", "Fine chain"],
+    story: "A thin chain of tiny coloured crystals that catches light as you walk.", tone: "#eddfbe",
+  },
+  {
+    slug: "bow-hair-clips", name: "Bow Hair Clips", tamil: "ஹேர் கிளிப்", category: "fancy", price: 0, priceFrom: "sample", askPrice: true, noCutout: true,
+    finish: "Crystal", details: ["Bow-shaped hair clip", "Six colours", "Crystal stones"],
+    story: "Sparkling bows in pink, lilac, rose, peach, green and candy pink. Tell us the colour you want.", tone: "#eddfbe",
+  },
 ];
 
 /** The "New arrivals" shelf on the home page, first to last. Put the newest slugs at the front. */
-export const newArrivals = ["mullai-necklace", "pirai-bangles", "kalyana-bridal-set", "maragatham-victorian", "thamarai-haram", "kovil-jhumka", "muthu-haram", "pazhaya-bangles", "maanga-attigai", "pattampoochi-chain"];
+export const newArrivals = ["red-jhumka-ear-chain", "butterfly-bangle", "pachai-necklace-set", "mayil-chandbali", "mullai-necklace", "pirai-bangles", "kalyana-bridal-set", "maragatham-victorian"];
 /** The "For the wedding" shelf. */
 export const weddingPicks = ["kalyana-bridal-set", "iru-haram-combo", "mayil-oddiyanam", "muthu-haram"];

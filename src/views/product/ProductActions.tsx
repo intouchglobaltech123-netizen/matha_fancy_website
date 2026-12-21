@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useId, useState, type MouseEvent } from "react";
-import { pieceOrder, stockEnquiry } from "@/controllers/enquiry.controller";
+import { pieceOrder, priceEnquiry, stockEnquiry } from "@/controllers/enquiry.controller";
 import { addToBag, useBagLines } from "@/lib/shop-state";
 import { openTray } from "@/views/layout/Tray";
 import { SaveButton } from "@/views/shop/SaveButton";
@@ -10,9 +10,9 @@ import { Stepper } from "@/views/shop/Stepper";
 import { useAdd } from "@/views/shop/useAdd";
 import { ShareButton } from "./ShareButton";
 
-type Props = { slug: string; name: string; price: number; sizes?: readonly string[]; soldOut?: boolean; /** for the quick view: only what is needed to buy */ brief?: boolean };
+type Props = { slug: string; name: string; price: number; sizes?: readonly string[]; soldOut?: boolean; askPrice?: boolean; /** for the quick view: only what is needed to buy */ brief?: boolean };
 
-export function ProductActions({ slug, name, price, sizes, soldOut, brief = false }: Props) {
+export function ProductActions({ slug, name, price, sizes, soldOut, askPrice, brief = false }: Props) {
   const router = useRouter();
   const [size, setSize] = useState("");
   const [qty, setQty] = useState(1);
@@ -31,6 +31,14 @@ export function ProductActions({ slug, name, price, sizes, soldOut, brief = fals
   const put = () => { if (ready()) add({ slug, name }, { size: size || undefined, qty, photo: document.querySelector<HTMLElement>(`[data-product-photo="${slug}"] img`) }); };
   const buy = () => { if (ready()) { addToBag({ slug, size: size || undefined, qty }); router.push("/checkout"); } };
   const order = (e: MouseEvent) => { if (!ready()) e.preventDefault(); };
+
+  if (askPrice) return (
+    <div className="mt-7">
+      <p>The price of this piece changes with the design. Ask us and we will reply on WhatsApp.</p>
+      <a href={priceEnquiry(name)} target="_blank" rel="noopener noreferrer" className="btn btn-gold facet mt-5">Ask price on WhatsApp</a>
+      <div className="mt-4"><SaveButton slug={slug} name={name} label /></div>
+    </div>
+  );
 
   if (soldOut) return (
     <div className="mt-7">

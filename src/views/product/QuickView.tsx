@@ -39,7 +39,7 @@ export function QuickView() {
             <h2 className="mt-1 text-chapter">{piece.name}</h2>
             <p className="mt-3 text-2xl"><PriceTag piece={piece} /></p>
             <p className="mt-4">{piece.story}</p>
-            <ProductActions slug={slug} name={piece.name} price={piece.price} sizes={piece.sizes} soldOut={piece.soldOut} brief />
+            <ProductActions slug={slug} name={piece.name} price={piece.price} sizes={piece.sizes} soldOut={piece.soldOut} askPrice={piece.askPrice} brief />
             <Link href={`/jewellery/${slug}`} onClick={close} className="thread mt-6 inline-block">See full details</Link>
           </div>
           <button type="button" onClick={close} aria-label="Close quick view" className="absolute right-0 top-0 grid size-13 place-items-center bg-wine text-gild transition-colors hover:text-porcelain"><CloseIcon /></button>

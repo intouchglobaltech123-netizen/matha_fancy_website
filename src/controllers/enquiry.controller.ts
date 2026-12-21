@@ -16,6 +16,9 @@ const written = (name: string, size: string | undefined, qty: number, total: num
 export const pieceOrder = (piece: { name: string; price: number }, qty: number, size?: string) =>
   whatsappLink(`Hello ${shop.name}, I would like to order this.\n\n${written(piece.name, size, qty, piece.price * qty)}\n\nIs it in stock?`);
 
+/** For a piece with no price on the site yet. */
+export const priceEnquiry = (name: string) => whatsappLink(`Hello ${shop.name}, what is the price of ${name}? Is it in stock?`);
+
 /** For a piece that has run out. */
 export const stockEnquiry = (name: string) => whatsappLink(`Hello ${shop.name}, when will ${name} be back in stock?`);
 

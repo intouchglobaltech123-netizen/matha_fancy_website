@@ -41,7 +41,7 @@ export function ProductView({ piece }: { piece: PieceView }) {
             <p lang="ta" className="font-tamil text-xl text-[#4f0f24]">{tamil}</p>
             <h1 className="mt-1 text-[2.1rem] leading-tight lap:text-5xl">{name}</h1>
             <p className="mt-3 text-3xl font-semibold"><PriceTag piece={piece} /></p>
-            <ProductActions slug={slug} name={name} price={price} sizes={sizes} soldOut={piece.soldOut} />
+            <ProductActions slug={slug} name={name} price={price} sizes={sizes} soldOut={piece.soldOut} askPrice={piece.askPrice} />
             <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-ink/20 py-7">
               {promises.map(({ Icon, name: what, line }) => <li key={what} className="flex items-start gap-3 [&_svg]:size-7"><span className="text-kaavi"><Icon /></span><span className="leading-snug"><span className="block font-semibold">{what}</span><span className="text-[0.9375rem] text-ink/75">{line}</span></span></li>)}
             </ul>

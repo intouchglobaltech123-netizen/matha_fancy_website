@@ -48,7 +48,7 @@ export function CollectionBrowser({ pieces, families }: Props) {
   const family = useDeferredValue(chosen), shownBand = useDeferredValue(bandId), shownFinish = useDeferredValue(finish), shownOrder = useDeferredValue(orderBy), shownQuery = useDeferredValue(query).trim();
   const found = new Set(searchPieces(shownQuery).map((p) => p.slug));
   const band = priceBands.find((b) => b.id === shownBand)!;
-  const visible = pieces.filter((p) => (!family || p.category === family) && p.price >= band.from && p.price <= band.to && (!shownFinish || p.finish === shownFinish) && (!shownQuery || found.has(p.slug))).toSorted((a, b) => Number(a.soldOut ?? 0) - Number(b.soldOut ?? 0) || orders[shownOrder].by(a, b));
+  const visible = pieces.filter((p) => (!family || p.category === family) && (band.id === "any" || (!p.askPrice && p.price >= band.from && p.price <= band.to)) && (!shownFinish || p.finish === shownFinish) && (!shownQuery || found.has(p.slug))).toSorted((a, b) => Number(a.soldOut ?? 0) - Number(b.soldOut ?? 0) || Number(a.askPrice ?? 0) - Number(b.askPrice ?? 0) || orders[shownOrder].by(a, b));
   const reset = () => { choose(""); setBandId("any"); setFinish(""); setQuery(""); };
 
   const filtered = chosen || query || finish || bandId !== "any";
