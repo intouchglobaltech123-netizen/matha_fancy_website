@@ -8,7 +8,7 @@ export const imageOf = (slug: string) => `/photos/${slug}.webp`;
 /** The same piece with its background removed, to stand on a stage or lie on a tray. */
 export const cutoutOf = (slug: string) => `/pieces/${slug}.webp`;
 /** A 320 px copy, served as it is, so menus and the tray fill at once. */
-export const smallCutoutOf = (slug: string) => `/pieces/small/${slug}.webp`;
+export const smallCutoutOf = (slug: string) => `/pieces/small/${slug}.webp?v=${process.env.NEXT_PUBLIC_PHOTO_VERSION}`;
 
 const toCard = ({ slug, name, tamil, category, price, sizes, finish, tone, was, soldOut, askPrice, noCutout }: Product): PieceCard => ({ slug, name, tamil, category, price, sizes, finish, tone, askPrice, noCutout, was, soldOut, image: imageOf(slug) });
 
