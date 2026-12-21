@@ -14,7 +14,7 @@ export const shop = {
   },
   social: {
     youtube: "https://youtube.com/@madhafancyerode",
-    instagram: "https://www.instagram.com/madha_fancy",
+    instagram: "https://www.instagram.com/matha_fancy",
     facebook: "https://www.facebook.com/share/1CtP55Gymi/",
   },
 } as const;
