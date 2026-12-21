@@ -26,6 +26,8 @@ export type Product = {
   finish: string;
   details: string[];
   story: string;
+  /** More photographs, in /public/photos/extra, shown after the main one on the product page. */
+  more?: string[];
   /** average colour, shown while the photo loads */
   tone: string;
 };
@@ -86,9 +88,20 @@ export const products: readonly Product[] = [
     finish: "Fine chain", details: ["Filigree butterfly", "Pink and clear stones", "Everyday weight"],
     story: "The smallest thing we make. It lands on the collarbone and stays there.", tone: "#eddfbe",
   },
+  {
+    slug: "mullai-necklace", name: "Mullai Necklace", tamil: "முல்லை நெக்லஸ்", category: "choker", price: 1250, priceFrom: "sample",
+    finish: "Bright gold", details: ["Rows of jasmine-bud drops", "Fine woven band", "Sits close at the collarbone"],
+    story: "A fringe of golden buds that catches light from every side. As easy with a silk saree as with a cotton one.", tone: "#eddfbe",
+    more: ["mullai-necklace-2", "mullai-necklace-3"],
+  },
+  {
+    slug: "pirai-bangles", name: "Pirai Bangles", tamil: "பிறை வளையல்", category: "bangles", price: 850, priceFrom: "sample", sizes: ["2.4", "2.6", "2.8"],
+    finish: "Bright gold", details: ["Set of four", "Crescent-moon links", "Small ruby and white stones"],
+    story: "Little crescents linked hand to hand, with a stone set in each. Wear all four, or split them between two wrists.", tone: "#eddfbe",
+  },
 ];
 
 /** The "New arrivals" shelf on the home page, first to last. Put the newest slugs at the front. */
-export const newArrivals = ["kalyana-bridal-set", "maragatham-victorian", "thamarai-haram", "kovil-jhumka", "muthu-haram", "pazhaya-bangles", "maanga-attigai", "pattampoochi-chain"];
+export const newArrivals = ["mullai-necklace", "pirai-bangles", "kalyana-bridal-set", "maragatham-victorian", "thamarai-haram", "kovil-jhumka", "muthu-haram", "pazhaya-bangles", "maanga-attigai", "pattampoochi-chain"];
 /** The "For the wedding" shelf. */
 export const weddingPicks = ["kalyana-bridal-set", "iru-haram-combo", "mayil-oddiyanam", "muthu-haram"];
