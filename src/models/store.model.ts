@@ -5,6 +5,8 @@
 export const store = {
   delivery: { fee: 80, freeAbove: 1500 },
   maxPerPiece: 10,
+  /** Discount codes a buyer can type at checkout. CHECK: the shop sets these. */
+  codes: [{ code: "MATHA10", off: 10, line: "10% off your order" }],
   fulfilment: [
     { id: "delivery", name: "Send it to me", line: "By courier, to your address" },
     { id: "pickup", name: "I will collect it", line: "From the shop on Brough Road, Erode" },

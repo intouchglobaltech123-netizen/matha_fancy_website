@@ -12,6 +12,8 @@ export type Order = {
   placedAt: string;
   lines: { slug: string; name: string; size?: string; qty: number; total: number }[];
   subtotal: number;
+  discount?: number;
+  code?: string;
   delivery: number;
   total: number;
   how: Fulfilment;
@@ -38,14 +40,14 @@ export function checkDetails(details: Details, how: Fulfilment) {
   return problems;
 }
 
-export function makeOrder(lines: BagLine[], how: Fulfilment, pay: Payment, details: Details, now = new Date()): Order {
-  const { subtotal, delivery, total } = totalsOf(lines, how);
+export function makeOrder(lines: BagLine[], how: Fulfilment, pay: Payment, details: Details, now = new Date(), code?: string): Order {
+  const { subtotal, discount, code: used, delivery, total } = totalsOf(lines, how, code);
   const day = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "2-digit", month: "2-digit", day: "2-digit" }).format(now).replace(/\D/g, "");
   const tail = Array.from(crypto.getRandomValues(new Uint8Array(4)), (n) => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[n % 31]).join("");
   return {
     id: `MF-${day}-${tail}`, placedAt: now.toISOString(),
     lines: lines.map(({ piece, size, qty, total }) => ({ slug: piece.slug, name: piece.name, size, qty, total })),
-    subtotal, delivery, total, how, pay, details: { ...details, phone: tenDigits(details.phone) }, sent: false,
+    subtotal, discount, code: used, delivery, total, how, pay, details: { ...details, phone: tenDigits(details.phone) }, sent: false,
   };
 }
 
@@ -62,6 +64,7 @@ export function orderLink(order: Order) {
     `Order ${order.id}`,
     ...order.lines.map((line, i) => `${i + 1}. ${line.name}${line.size ? `, size ${line.size}` : ""} x ${line.qty} = ${formatPrice(line.total)}`),
     "",
+    ...(order.discount ? [`Discount (${order.code}): -${formatPrice(order.discount)}`] : []),
     ...(order.how === "delivery" ? [`Delivery: ${order.delivery ? formatPrice(order.delivery) : "Free"}`] : []),
     `Total: ${formatPrice(order.total)}`,
     `Payment: ${payName(order)}`,

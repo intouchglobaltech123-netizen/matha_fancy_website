@@ -62,3 +62,6 @@ export function searchPieces(query: string) {
 
 /** The cheapest thing in the shop, for "from" prices. */
 export const lowestPrice = Math.min(...products.map((p) => p.price));
+
+/** The ₹499 corner on the home page. */
+export const getUnder499 = () => products.filter((p) => !p.askPrice && !p.soldOut && p.price <= 499).sort((a, b) => a.price - b.price).map(toCard);

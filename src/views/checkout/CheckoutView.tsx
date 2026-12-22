@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState, type FormEvent, type HTMLAttributes } from "react";
-import { totalsOf } from "@/controllers/bag.controller";
+import { findCode, totalsOf } from "@/controllers/bag.controller";
 import { checkDetails, emptyDetails, makeOrder, orderLink, type Details } from "@/controllers/order.controller";
 import { formatPrice } from "@/lib/format";
 import { emptyBag, keepOrder, rememberMe, setQty, useBagLines, useMe } from "@/lib/shop-state";
@@ -34,7 +34,11 @@ export function CheckoutView() {
   const details: Details = { ...emptyDetails, ...me, ...typed };
   const [tried, setTried] = useState(false);
   const problems = tried ? checkDetails(details, how) : {};
-  const totals = totalsOf(lines, how);
+  const [typedCode, setTypedCode] = useState("");
+  const [code, setCode] = useState("");
+  const [codeNote, setCodeNote] = useState("");
+  const applyCode = () => { const found = findCode(typedCode); setCode(found?.code ?? ""); setCodeNote(!typedCode.trim() ? "" : found ? `${found.line} applied` : "This code does not work"); };
+  const totals = totalsOf(lines, how, code);
 
   const change = (next: Fulfilment) => { setHow(next); setPay(store.payment[next][0].id); };
   const submit = (e: FormEvent) => {
@@ -42,7 +46,7 @@ export function CheckoutView() {
     setTried(true);
     const first = Object.keys(checkDetails(details, how))[0];
     if (first) { document.getElementById(`${id}-${first}`)?.focus(); return; }
-    const order = makeOrder(lines, how, pay, details);
+    const order = makeOrder(lines, how, pay, details, new Date(), code);
     // If the browser refuses to open WhatsApp here, the orders page asks for one more tap.
     const chat = window.open(orderLink(order), "_blank");
     if (chat) chat.opener = null;
@@ -116,7 +120,15 @@ export function CheckoutView() {
                 </li>
               ))}
             </ul>
-            <div className="mt-7"><Totals {...totals} how={how} /></div>
+            <div className="mt-7">
+              <label htmlFor={`${id}-code`} className="field-label">Discount code</label>
+              <div className="mt-2 flex gap-2">
+                <input id={`${id}-code`} value={typedCode} onChange={(e) => setTypedCode(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); applyCode(); } }} autoComplete="off" autoCapitalize="characters" placeholder="Enter code" className="min-w-0 flex-1 rounded-full border border-gold/60 bg-porcelain/10 px-4 py-2.5 uppercase text-porcelain outline-none placeholder:normal-case placeholder:text-porcelain/55 focus:border-gild" />
+                <button type="button" onClick={applyCode} className="rounded-full bg-gild px-5 font-semibold text-night">Apply</button>
+              </div>
+              <p role="status" className="mt-2 min-h-6 text-[0.9375rem] text-mist">{codeNote}</p>
+            </div>
+            <div className="mt-4"><Totals {...totals} how={how} /></div>
             <button type="submit" className="btn btn-gold facet mt-7 w-full">Place order on WhatsApp</button>
             <p className="mt-4 text-[0.9375rem] text-mist">Opens WhatsApp with your order written out. Press send there. You pay only after the shop confirms.</p>
           </div>

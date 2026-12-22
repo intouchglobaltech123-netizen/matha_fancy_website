@@ -18,9 +18,13 @@ export function toLines(entries: readonly BagEntry[]): BagLine[] {
   });
 }
 
-export function totalsOf(lines: readonly BagLine[], how: Fulfilment = "delivery") {
+export const findCode = (typed = "") => store.codes.find((c) => c.code === typed.trim().toUpperCase());
+
+export function totalsOf(lines: readonly BagLine[], how: Fulfilment = "delivery", code?: string) {
   const count = lines.reduce((sum, line) => sum + line.qty, 0);
   const subtotal = lines.reduce((sum, line) => sum + line.total, 0);
   const delivery = !count || how === "pickup" || subtotal >= store.delivery.freeAbove ? 0 : store.delivery.fee;
-  return { count, subtotal, delivery, total: subtotal + delivery, toFree: Math.max(0, store.delivery.freeAbove - subtotal) };
+  const used = findCode(code);
+  const discount = used ? Math.round((subtotal * used.off) / 100) : 0;
+  return { count, subtotal, discount, code: used?.code, delivery, total: subtotal - discount + delivery, toFree: Math.max(0, store.delivery.freeAbove - subtotal) };
 }
