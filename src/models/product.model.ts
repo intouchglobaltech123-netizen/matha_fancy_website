@@ -147,5 +147,7 @@ export const products: readonly Product[] = [
 
 /** The "New arrivals" shelf on the home page, first to last. Put the newest slugs at the front. */
 export const newArrivals = ["red-jhumka-ear-chain", "butterfly-bangle", "pachai-necklace-set", "mayil-chandbali", "mullai-necklace", "pirai-bangles", "kalyana-bridal-set", "maragatham-victorian"];
+/** The "Best sellers" shelf. */
+export const bestSellers = ["kovil-jhumka", "iru-haram-combo", "pattampoochi-chain", "crystal-anklet", "maanga-attigai", "pazhaya-bangles", "muthu-haram", "kemp-kada"];
 /** The "For the wedding" shelf. */
 export const weddingPicks = ["kalyana-bridal-set", "iru-haram-combo", "mayil-oddiyanam", "muthu-haram"];

@@ -33,7 +33,7 @@ export function Header() {
   const here = (href: string) => (pathname === href ? "page" : undefined);
   return (
     <header ref={ref} data-top="true" data-clear={pathname === "/"} className="site-header fixed inset-x-0 top-0 z-50" style={{ viewTransitionName: "site-header" }}>
-      <div className="notice"><ul aria-label="Shop news" className="flex justify-center gap-x-12 whitespace-nowrap text-sm font-semibold leading-8">{notices.map((text, i) => <li key={text} className={i ? "hidden lap:block" : ""}>{text}</li>)}</ul></div>
+      <div className="notice"><div aria-label="Shop news" role="region" className="overflow-hidden"><ul className="flex w-max animate-[marquee_38s_linear_infinite] whitespace-nowrap text-sm font-semibold leading-8 hover:[animation-play-state:paused] motion-reduce:animate-none">{[0, 1].map((copy) => notices.map((text) => <li key={`${copy}-${text}`} aria-hidden={copy === 1 || undefined} className="flex items-center gap-x-8 pr-8"><span aria-hidden>✦</span>{text}</li>))}</ul></div></div>
       <div className="gutter flex h-[4.75rem] items-center justify-between gap-4">
         <div className="flex items-center gap-1.5">
           <button type="button" onClick={openMenu} aria-label="Open the menu" className="-ml-2.5 grid size-11 place-items-center transition-colors hover:text-gild lap:hidden"><MenuIcon /></button>

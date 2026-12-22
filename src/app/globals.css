@@ -120,6 +120,7 @@ dialog.sheet::backdrop { background: rgb(14 3 5 / 0); transition: background 0.6
 dialog.sheet[open]::backdrop { background: rgb(14 3 5 / 0.6); }
 @starting-style { dialog.sheet[open]::backdrop { background: rgb(14 3 5 / 0); } }
 
+@keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
 /* Route changes. The photo you clicked travels; the page rises behind it. */

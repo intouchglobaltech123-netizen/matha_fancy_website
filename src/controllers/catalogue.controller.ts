@@ -1,5 +1,5 @@
 import { categories } from "@/models/category.model";
-import { newArrivals, products, weddingPicks, type Product } from "@/models/product.model";
+import { bestSellers, newArrivals, products, weddingPicks, type Product } from "@/models/product.model";
 
 /** CONTROLLER — shapes the catalogue into exactly what each view draws. */
 export type PieceCard = Pick<Product, "slug" | "name" | "tamil" | "category" | "price" | "sizes" | "finish" | "tone" | "was" | "soldOut" | "askPrice" | "noCutout"> & { image: string };
@@ -23,6 +23,8 @@ const pick = (slugs: string[]) => slugs.flatMap((slug) => findPiece(slug) ?? [])
 /** The tabbed shelf on the home page. */
 export const getShelves = () => [
   { id: "new", name: "New arrivals", pieces: pick(newArrivals) },
+  { id: "best", name: "Best sellers", pieces: pick(bestSellers) },
+  { id: "five", name: "Under ₹500", pieces: products.filter((p) => !p.askPrice && p.price < 500).map(toCard) },
   { id: "thousand", name: "Under ₹1,000", pieces: products.filter((p) => !p.askPrice && p.price < 1000).map(toCard) },
   { id: "wedding", name: "For the wedding", pieces: pick(weddingPicks) },
 ];

@@ -31,4 +31,4 @@ export const priceBands = [
 ] as const;
 
 /** The gold line above the name bar. A phone shows only the first. */
-export const notices = [`Free delivery above ₹${store.delivery.freeAbove.toLocaleString("en-IN")}`, "Cash on delivery", "Open all 7 days in Erode"];
+export const notices = [`Free delivery above ₹${store.delivery.freeAbove.toLocaleString("en-IN")}`, "Cash on delivery", "40 years at P S Park, Erode", "New arrivals every week", "Bridal sets for every budget", "Open all 7 days in Erode"];
