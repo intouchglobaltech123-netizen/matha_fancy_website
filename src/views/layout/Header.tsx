@@ -46,9 +46,10 @@ export function Header() {
             <Image src="/brand/wordmark.webp" alt="" width={900} height={231} loading="eager" sizes="176px" />
           </Link>
         </div>
-        <form role="search" onSubmit={search} className="hidden max-w-xl flex-1 items-center rounded-full border border-gold/50 bg-porcelain/10 pl-5 pr-1 focus-within:border-gild lap:flex">
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jewellery" placeholder="Search haram, jhumka, bangles..." enterKeyHint="search" autoComplete="off" className="min-w-0 flex-1 bg-transparent py-2.5 text-[0.9375rem] text-porcelain outline-none placeholder:text-porcelain/60 [&::-webkit-search-cancel-button]:hidden" />
-          <button type="submit" aria-label="Search" className="grid size-10 place-items-center rounded-full bg-gild text-night [&_svg]:size-5"><SearchIcon /></button>
+        <form role="search" onSubmit={search} className="group hidden h-12 max-w-xl flex-1 items-center gap-3 rounded-full bg-porcelain p-1 pl-5 text-ink shadow-[0_6px_20px_rgb(0_0_0/0.35)] ring-1 ring-gild/70 transition-shadow focus-within:ring-2 focus-within:ring-gild lap:flex">
+          <span className="text-wine/70 [&_svg]:size-5"><SearchIcon /></span>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search jewellery" placeholder="Search haram, jhumka, bangles..." enterKeyHint="search" autoComplete="off" className="min-w-0 flex-1 bg-transparent text-[0.9375rem] text-ink outline-none placeholder:text-ink/55 [&::-webkit-search-cancel-button]:hidden" />
+          <button type="submit" className="h-full rounded-full bg-gradient-to-b from-[#f0d08a] to-[#c08f3c] px-6 text-[0.9375rem] font-semibold text-wine transition-[filter] hover:brightness-110">Search</button>
         </form>
         <nav aria-label="Account" className="flex items-center gap-1 sm:gap-2">
           <Link href="/collections" aria-label="Search" className={`${icon} grid lap:hidden`}><SearchIcon /></Link>
