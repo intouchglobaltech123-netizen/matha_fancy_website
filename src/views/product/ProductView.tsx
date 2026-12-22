@@ -28,7 +28,7 @@ export function ProductView({ piece }: { piece: PieceView }) {
   const facts = [["Type", family.name], ["Finish", finish], ["Includes", details.join(", ")], ...(sizes ? [["Sizes", sizes.join(", ")]] : []), ["Sold by", `${shop.name}, Brough Road, Erode`]];
   return (
     <div className="bg-porcelain text-ink">
-      <div className="gutter pb-16 pt-29 lap:pb-24 lap:pt-32">
+      <div className="gutter pb-16 pt-29 lap:pb-24 lap:pt-44">
         <nav aria-label="Where you are" className="mb-4 text-[0.9375rem] text-ink/75">
           <ol className="flex flex-wrap gap-x-2">
             {[["Home", "/"], ["Shop", "/collections"], [family.name, `/collections#${family.id}`]].map(([label, href]) => <li key={href} className="flex gap-2"><Link href={href} className="hover:underline">{label}</Link><span aria-hidden>›</span></li>)}

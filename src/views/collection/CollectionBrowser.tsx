@@ -1,6 +1,6 @@
 "use client";
 
-import { useDeferredValue, useState, useSyncExternalStore, ViewTransition } from "react";
+import { useDeferredValue, useEffect, useState, useSyncExternalStore, ViewTransition } from "react";
 import { searchPieces, type PieceCard } from "@/controllers/catalogue.controller";
 import type { Category } from "@/models/category.model";
 import { priceBands } from "@/models/store.model";
@@ -43,6 +43,13 @@ export function CollectionBrowser({ pieces, families }: Props) {
   const finishes = [{ id: "", name: "Any finish" }, ...[...new Set(pieces.map((p) => p.finish))].toSorted().map((name) => ({ id: name, name }))];
   const [finish, setFinish] = useState("");
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    const fromUrl = new URLSearchParams(window.location.search).get("q");
+    if (fromUrl) queueMicrotask(() => setQuery(fromUrl));
+    const onSearch = (e: Event) => { if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search); setQuery((e as CustomEvent<string>).detail); };
+    window.addEventListener("matha-search", onSearch);
+    return () => window.removeEventListener("matha-search", onSearch);
+  }, []);
   const [orderBy, setOrderBy] = useState<OrderBy>("picked");
   // Deferred, so React runs the change as a view transition and the cards slide to their new places.
   const family = useDeferredValue(chosen), shownBand = useDeferredValue(bandId), shownFinish = useDeferredValue(finish), shownOrder = useDeferredValue(orderBy), shownQuery = useDeferredValue(query).trim();
@@ -54,7 +61,7 @@ export function CollectionBrowser({ pieces, families }: Props) {
   const filtered = chosen || query || finish || bandId !== "any";
 
   return (
-    <section className="gutter min-h-svh bg-porcelain pb-28 pt-32 text-ink lap:pb-40 lap:pt-36">
+    <section className="gutter min-h-svh bg-porcelain pb-28 pt-32 text-ink lap:pb-40 lap:pt-48">
       <div className="flex flex-col gap-x-12 gap-y-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="text-4xl lap:text-5xl">Shop</h1>
         <form role="search" onSubmit={(e) => { e.preventDefault(); (document.activeElement as HTMLElement | null)?.blur(); }} className="flex min-h-12 w-full items-center gap-3 border-b border-ink/45 transition-colors focus-within:border-ink sm:max-w-[22rem]">

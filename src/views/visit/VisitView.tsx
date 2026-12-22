@@ -11,7 +11,7 @@ const row = "border-t border-ink/20 py-5 first:border-0 first:pt-0 last:pb-0";
 export function VisitView() {
   return (
     <div className="bg-porcelain text-ink">
-      <section className="gutter grid items-center gap-x-[6vw] gap-y-12 pb-16 pt-32 lap:min-h-svh lap:grid-cols-[1.1fr_0.9fr] lap:pb-14 lap:pt-36">
+      <section className="gutter grid items-center gap-x-[6vw] gap-y-12 pb-16 pt-32 lap:pt-44 lap:min-h-svh lap:grid-cols-[1.1fr_0.9fr] lap:pb-14 lap:pt-36">
         <div>
           <p className="facet inline-block bg-wine px-5 py-2.5 font-medium text-porcelain [--cut:0.5rem]"><OpenNow /></p>
           <h1 className="mt-6 max-w-[11ch] text-hero leading-[1.02]">Come and try it on</h1>
