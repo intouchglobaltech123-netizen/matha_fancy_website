@@ -10,7 +10,6 @@ import { getLenis, setLenis } from "@/lib/scroll";
 /** Lenis drives the page; GSAP's ticker drives Lenis, so scroll and animation share one clock. */
 export function SmoothScroll() {
   const pathname = usePathname();
-  const traversed = useRef(false);
   const first = useRef(true);
 
   useEffect(() => {
@@ -28,20 +27,22 @@ export function SmoothScroll() {
     };
   }, []);
 
+  // A refresh or a fresh visit always opens at the top, never where the reader last stopped.
   useEffect(() => {
-    const onPop = () => { traversed.current = true; };
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const toTop = () => { window.scrollTo(0, 0); getLenis()?.scrollTo(0, { immediate: true, force: true }); };
+    toTop();
+    window.addEventListener("pageshow", toTop);
+    return () => window.removeEventListener("pageshow", toTop);
   }, []);
 
-  // New page: start at the top. Back and forward keep the browser's restored position.
+  // Every page change, back and forward too, starts at that page's top.
   useEffect(() => {
     if (first.current) { first.current = false; return; }
     const lenis = getLenis();
     lenis?.resize();
-    const anchor = document.getElementById(window.location.hash.slice(1));
-    if (!traversed.current && !anchor) lenis?.scrollTo(0, { immediate: true, force: true });
-    traversed.current = false;
+    window.scrollTo(0, 0);
+    lenis?.scrollTo(0, { immediate: true, force: true });
     const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 120);
     return () => window.clearTimeout(refresh);
   }, [pathname]);
